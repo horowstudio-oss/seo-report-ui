@@ -67,7 +67,47 @@ export default {
           section.open = true;
         });
       });
+      await page.emulateMediaType('print');
 
+await page.evaluate(() => {
+  const main = document.querySelector('main');
+  main.setAttribute('dir', document.documentElement.lang === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('dir', 'ltr');
+  document.body.replaceChildren(main);
+  window.scrollTo(0, 0);
+});
+
+await page.addStyleTag({
+  content: `
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body {
+      direction: ltr !important;
+      width: 190mm !important;
+      min-width: 0 !important;
+      max-width: 190mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body > main {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      contain: inline-size;
+    }
+    main * {
+      min-width: 0 !important;
+      overflow-wrap: anywhere !important;
+    }
+    main table {
+      width: 100% !important;
+      table-layout: fixed !important;
+    }
+    main img {
+      max-width: 100% !important;
+    }
+  `
+});
       const pdf = await page.pdf({
         format: 'A4',
         preferCSSPageSize: true,
