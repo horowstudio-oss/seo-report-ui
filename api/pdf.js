@@ -1,5 +1,4 @@
-import chromium from '@sparticuz/chromium';
-import puppeteer from 'puppeteer-core';
+
 
 const reportOrigin = 'https://seo-report-ui-six.vercel.app';
 
@@ -27,6 +26,8 @@ export default {
     let browser;
 
     try {
+      const { default: chromium } = await import('@sparticuz/chromium');
+      const { default: puppeteer } = await import('puppeteer-core');
       browser = await puppeteer.launch({
         args: chromium.args,
         executablePath: await chromium.executablePath(),
