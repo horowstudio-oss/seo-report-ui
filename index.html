@@ -13,7 +13,7 @@
 .evidence-serp strong{display:block;color:#9dc8ff}.evidence-scroll{overflow:auto;padding:0}.evidence-scroll table{border-collapse:collapse;width:100%;font-size:13px}
 .evidence-scroll td,.evidence-scroll th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start}
 @media print{.evidence-scroll{overflow:visible}.evidence-scroll thead{display:table-header-group}.evidence-scroll tr{break-inside:avoid}.check{break-inside:auto}.check summary{break-after:avoid}}
-</style></head>
+[dir=rtl] .check .fix{margin:0 30px 10px 0;border-left:0;border-right:2px solid var(--lime);border-radius:7px 0 0 7px}[dir=rtl] .evidence{margin:0 30px 12px 0}[dir=rtl] .sect-head .label{margin-left:0;margin-inline-start:auto}[dir=rtl] .hero .muted{unicode-bidi:plaintext}.language-switch{white-space:nowrap}.top .actions{margin-inline-start:auto}</style></head>
 <body><header class="wrap top"><a class="brand" href="#overall"><span class="logo">≈</span><strong>OpenSEO</strong><span class="tag">www.imtilak.ae/ar</span></a><div class="actions"><button class="btn" id="copy">Copy link</button><button class="btn" id="json">JSON</button><button class="btn primary" id="print">Save PDF</button></div></header>
 <div class="wrap layout">
 <nav class="side" aria-label="Report navigation"><a href="#overall"><strong>◉ &nbsp; Overall</strong><div class="muted">84 / 100 · B+</div></a><small>Categories</small><div id="nav"></div><small>Sharing</small><a href="#sharing"><strong>Share previews</strong></a></nav>
@@ -34,9 +34,53 @@ if (reportId !== null) {
   return;
 }
 async function showLiveReport(id) {
+
+  const currentUrl = new URL(location.href);
+  const ar = currentUrl.searchParams.get('lang') !== 'en';
+  const t = (arabic,english) => ar ? arabic : english;
+  const titleNames = {"title":"عنوان الصفحة","meta-description":"وصف الميتا","serp-preview":"معاينة نتيجة البحث","h1":"العنوان الرئيسي","headings":"تسلسل العناوين","content-length":"حجم المحتوى","keywords":"اتساق الكلمات المفتاحية","image-alt":"النص البديل للصور","canonical":"الرابط الأساسي","indexable":"قابلية الفهرسة","robots-txt":"ملف robots.txt","sitemap":"خريطة الموقع","structured-data":"البيانات المنظمة","lang":"لغة الصفحة","hreflang":"وسوم اللغات","analytics":"أدوات التحليل","friendly-url":"وضوح الرابط","doctype":"ترميز الصفحة","local":"إشارات السيو المحلي","broken-links":"الروابط المعطّلة","link-count":"روابط الصفحة","anchor-text":"نصوص الروابط","internal-nofollow":"وسم nofollow","viewport":"العرض على الهاتف","labels":"تسميات الحقول والأزرار","favicon":"أيقونة الموقع","apple-touch-icon":"أيقونة أجهزة Apple","web-manifest":"ملف تطبيق الويب","theme-color":"لون الواجهة","font-size":"حجم الخط","iframes":"الإطارات المضمّنة","plugins":"الإضافات القديمة","email-privacy":"عناوين البريد","deprecated-html":"وسوم HTML القديمة","inline-styles":"الأنماط المضمّنة","web-vitals":"مؤشرات الويب الأساسية","response-time":"وقت استجابة الخادم","load-time":"وقت التنزيل","page-size":"حجم الصفحة","requests":"عدد الطلبات","compression":"الضغط","http2":"بروتوكول الاتصال","images":"تحسين الصور","caching":"التخزين في المتصفح","minification":"تصغير الملفات","render-blocking":"ملفات تعيق العرض","redirects":"التحويلات","image-dimensions":"أبعاد الصور","lazy-loading":"التحميل الكسول","dom-size":"حجم DOM","open-graph":"وسوم المشاركة","og-image":"صورة المشاركة","twitter-card":"بطاقة X","social-profiles":"الحسابات الاجتماعية","ad-pixels":"أكواد الإعلانات","https":"اتصال HTTPS","https-redirect":"التحويل إلى HTTPS","ssl-certificate":"شهادة SSL","mixed-content":"المحتوى المختلط","hsts":"سياسة HSTS","security-headers":"ترويسات الأمان","email-auth":"مصادقة البريد","cookies":"أمان ملفات الارتباط","server-signature":"إصدار الخادم","server":"مزوّد الخادم","ai-crawlers":"وصول الزواحف","content-in-html":"المحتوى دون JavaScript","entity-schema":"هوية الناشر","snippets":"التحكم بالمقتطفات","semantic-html":"الوسوم الدلالية","llms-txt":"ملف llms.txt","freshness":"التواريخ"};
+  const exact = {"The title is short: 24 characters.":"العنوان قصير، 24 حرفاً.","The meta description is 175 characters, so it will be cut off.":"الوصف 175 حرفاً وقد يظهر مقتطعاً.","How the page could appear in Google search results.":"يوضح الفحص كيف يمكن أن تبدو الصفحة في نتائج Google.","The page has one H1 heading.":"الصفحة تتضمن عنوان H1 واحداً.","The page has 1,625 words of readable text.":"تتضمن الصفحة 1,625 كلمة قابلة للقراءة.","Only one of the most-used keywords appears in the title or meta description.":"تظهر كلمة واحدة من الأكثر تكراراً في العنوان أو الوصف.","All 222 images have alt attributes.":"الصور الـ222 تحمل خاصية alt.","The page has a canonical tag pointing to itself.":"الرابط الأساسي يشير إلى الصفحة نفسها.","Nothing on the page stops search engines from indexing it.":"لم يكتشف الفحص توجيهاً يمنع فهرسة الصفحة.","The site has a robots.txt and it allows this page to be crawled.":"الملف يسمح بالزحف إلى الصفحة.","Found a sitemap index with 5 sitemaps, via robots.txt.":"عُثر على فهرس يتضمن 5 خرائط عبر robots.txt.","The page declares its language as \"ar\".":"الصفحة تعلن العربية لغةً لها.","The page lists 7 language versions.":"تسرد الصفحة 7 نسخ لغوية.","The page uses Google Tag Manager, Cloudflare Web Analytics.":"رُصد Google Tag Manager وCloudflare Web Analytics.","The URL is short and readable.":"الرابط قصير وقابل للقراءة.","The page declares an HTML5 doctype and its encoding.":"تعلن الصفحة نوع HTML5 والترميز.","Only matters for businesses with a physical location or service area.":"هذا الفحص يخص الأنشطة ذات الموقع الفعلي أو منطقة الخدمة.","The page has 163 internal links and 3 external links.":"163 رابطاً داخلياً و3 روابط خارجية.","Links have descriptive text.":"الروابط تستخدم نصوصاً وصفية.","No internal links are marked nofollow.":"الروابط الداخلية خالية من وسم nofollow.","The page is set up for mobile screens.":"الصفحة مهيّأة لشاشات الهاتف.","The site has a favicon up to 52×52.":"تتوفر أيقونة حتى 52×52.","The site has a 180×180 apple-touch-icon.":"تتوفر أيقونة 180×180.","The manifest is missing a 192×192 icon.":"الملف يفتقد أيقونة 192×192.","The theme color is #770035.":"اللون المعلن هو #770035.","No text is set smaller than 12px inline.":"لم تُرصد أحجام خط مضمّنة أصغر من 12px.","The page doesn't use iframes.":"لا تستخدم الصفحة إطارات مضمّنة.","The page doesn't rely on Flash or Java.":"لا تعتمد الصفحة على Flash أو Java.","No email addresses are exposed in plain text.":"لم تظهر عناوين بريد كنص عادي.","The page doesn't use deprecated HTML tags.":"لا تستخدم الصفحة وسوماً مهجورة.","82 elements use inline styles.":"82 عنصراً تستخدم أنماطاً مضمّنة.","Turn on PageSpeed Insights in Settings to measure Core Web Vitals in a real browser.":"الفحص يطلب تفعيل PageSpeed Insights لقياس المؤشرات.","The page weighs 1.8 MB.":"حجم الصفحة 1.8 ميغابايت.","The page makes 126 requests for its HTML, scripts, styles and images.":"أرسلت الصفحة 126 طلباً لتحميل مواردها.","The page is compressed with br.":"تستخدم الصفحة ضغط Brotli.","The server supports HTTP/2 and HTTP/3.":"الخادم يدعم HTTP/2 وHTTP/3.","64 images totalling 457 KB, none oversized.":"شمل الفحص 64 صورة بحجم 457 كيلوبايت، ولم يرصد صوراً كبيرة زائدة عن الحاجة.","99% of files are cached for a week or more.":"99% من الملفات تُخزّن مؤقتاً لأسبوع أو أكثر.","Scripts and stylesheets look minified.":"ملفات CSS وJavaScript تبدو مصغّرة.","The page loads without redirects.":"تُحمّل الصفحة من دون تحويلات.","13 images have no width and height.":"13 صورة بلا عرض وارتفاع محددين.","176 images load only when scrolled into view.":"176 صورة تُحمّل عند الاقتراب منها بالتمرير.","The page has 1,875 elements.":"الصفحة تتضمن 1,875 عنصراً.","Title, description and image are set; og:site_name is missing.":"العنوان والوصف والصورة محددة، ووسم og:site_name مفقود.","The share image doesn't load (HTTP 404).":"صورة المشاركة تُرجع حالة HTTP 404.","The page uses a \"summary_large_image\" card on X.":"تستخدم الصفحة بطاقة بصورة كبيرة.","The page links to 5 social profiles.":"الصفحة تربط بـ5 حسابات اجتماعية.","No advertising pixels found. Add one if you run social or search ads and want to measure them.":"لم يرصد الفحص أكواد تتبّع إعلانية.","The page is served over HTTPS.":"تُعرض الصفحة عبر HTTPS.","Visitors who type http:// are sent to the secure version.":"تتحول زيارة HTTP إلى النسخة الآمنة.","The certificate is valid for another 40 days.":"وقت الفحص، بقي 40 يوماً على صلاحية الشهادة.","Everything on the page loads over HTTPS.":"موارد الصفحة تُحمّل عبر HTTPS.","Browsers are told to always use HTTPS.":"الخادم يطلب من المتصفحات استخدام HTTPS.","The site sends 4 of 5 recommended security headers.":"الخادم يرسل 4 من 5 ترويسات موصى بها.","The domain is missing a DMARC record.":"النطاق يفتقد سجل DMARC.","Headers don't reveal software versions.":"الترويسات لا تكشف إصدار البرنامج.","Served by Cloudflare.":"الصفحة تُخدم عبر Cloudflare.","AI search and training crawlers can all read the page.":"بحسب الفحص، زواحف الذكاء الاصطناعي يمكنها قراءة الصفحة.","The HTML already contains the content (1,625 words), so any crawler can read it.":"HTML يحتوي على 1,625 كلمة.","The page identifies its publisher (Corporation) with sameAs links.":"الصفحة تعرّف الناشر وتستخدم روابط sameAs.","Search engines and AI answers may quote the page.":"تسمح الصفحة باقتباس مقتطفات منها.","The page only uses <main>.":"رُصد استخدام main فقط.","The site publishes an llms.txt for AI tools.":"ينشر الموقع ملف llms.txt.","The page carries dates: Modified date, Published date.":"الصفحة تحمل تاريخ النشر وتاريخ التعديل."};
+  const recommendations = {"Lengthen it to 50–60 characters. Short titles waste space in search results and give fewer reasons to click.":"راجع العنوان ووضّح موضوع الصفحة ضمنه.","Trim it to 160 characters or fewer, with the key message first.":"اختصر الوصف وضع الرسالة الأساسية في بدايته.","Nest headings in order so the outline makes sense to screen readers and crawlers.":"رتّب العناوين الفرعية حسب تسلسلها.","Decide which phrase this page should rank for, then use it in the title, meta description, H1 and body text.":"حدّد العبارة المستهدفة واستخدمها حيث تناسب سياق الصفحة.","Fix the JSON syntax and check the markup with Google's Rich Results Test.":"أصلح صياغة JSON وافحصها بأداة النتائج المنسّقة.","Give every field a <label> and every icon button an aria-label, so screen readers can announce them.":"أضف تسمية للحقل، وتحقق من أسماء أزرار الأيقونات.","Give the manifest a name and short_name, and icons at 192×192 and 512×512 so Android can install the site with a sharp icon.":"أضف الأيقونات المطلوبة وتحقق من حقول الاسم.","Move styling into stylesheets. Inline styles bloat the HTML and are harder to keep consistent.":"انقل الأنماط القابلة لإعادة الاستخدام إلى ملفات CSS.","Aim for under 600 ms. Cache rendered pages, use a CDN, and look for slow database queries or plugins.":"راجع عمليات الخادم البطيئة، واستخدم التخزين المؤقت وCDN حسب الحاجة.","Combine files, lazy-load images below the fold and drop third-party scripts you can live without.":"أجّل صور أسفل الصفحة وراجع ضرورة ملفات الجهات الخارجية.","Add defer or async to scripts in the <head>, inline the CSS needed for the first screen, and load the rest later.":"ميّز CSS الضروري للعرض الأول عن الباقي وأجّل تحميل غير الضروري.","Set width and height on images so the browser reserves space and the layout doesn't jump (Cumulative Layout Shift).":"حدّد أبعاد الصور لتقليل تغيّر التخطيط أثناء التحميل.","Large pages use more memory and render slower. Paginate long lists and remove hidden markup you don't use.":"قلّل العناصر المخفية وقسّم القوائم الطويلة عند الحاجة.","Point og:image at a public JPEG or PNG that loads without a login.":"اجعل og:image يشير إلى صورة JPEG أو PNG عامة وتعمل دون تسجيل دخول.","Publish SPF and DMARC DNS records so nobody can send email pretending to be your domain, and so your own email lands in inboxes.":"راجع إعدادات SPF وDMARC مع مزوّد البريد.","Mark cookies Secure (sent over HTTPS only) and HttpOnly (hidden from scripts) unless JavaScript needs to read them.":"راجع خصائص الملف وفق استخدامه.","Wrap the main content in <main> (or <article>) and use <header>, <nav> and <footer>, so machines can tell content from chrome.":"استخدم عناصر مثل header وnav وfooter حسب بنية الصفحة."};
+  const categoryNames = {onpage:'السيو داخل الصفحة',performance:'الأداء',usability:'سهولة الاستخدام',security:'الأمان',links:'الروابط',social:'المشاركة الاجتماعية',ai:'البحث بالذكاء الاصطناعي',other:'فحوصات أخرى'};
+  const categoryName = group => (ar && Object.hasOwn(categoryNames,group.id) ? categoryNames[group.id] : group.name ?? group.id);
+  const checkTitle = check => (ar && Object.hasOwn(titleNames,check.id) ? titleNames[check.id] : check.title);
+  const patterns = [
+    [/^The title is short: ([\d,]+) characters\.$/, 'عنوان الصفحة قصير، طوله $1 حرفاً.'],
+    [/^The meta description is ([\d,]+) characters, so it will be cut off\.$/, 'طول وصف الميتا $1 حرفاً وقد يظهر مقتطعاً.'],
+    [/^The server took ([\d.]+) s to start sending the page\.$/, 'بدأ الخادم بإرسال الصفحة بعد $1 ثانية.'],
+    [/^The page and its files downloaded in about ([\d.]+) s\.$/, 'استغرق تنزيل الصفحة وملفاتها نحو $1 ثانية.'],
+    [/^The page weighs ([\d.]+) (KB|MB|GB)\.$/, 'حجم الصفحة $1 $2.'],
+    [/^The page makes ([\d,]+) requests for its HTML, scripts, styles and images\.$/, 'تُرسل الصفحة $1 طلباً لتحميل ملفات HTML والبرامج والأنماط والصور.'],
+    [/^We checked ([\d,]+) of ([\d,]+) links and none are broken\.$/, 'تم فحص $1 من أصل $2 رابط ولم يظهر أي رابط معطوب ضمن العيّنة.'],
+    [/^We checked ([\d,]+) links and none are broken\.$/, 'تم فحص $1 رابط ولم يظهر أي رابط معطوب.'],
+    [/^The share image doesn't load \(HTTP (\d+)\)\.$/, 'تعذّر تحميل صورة المشاركة (HTTP $1).'],
+    [/^The page has ([\d,]+) words of readable text\.$/, 'تتضمّن الصفحة $1 كلمة قابلة للقراءة.'],
+    [/^The page has ([\d,]+) internal links and ([\d,]+) external links\.$/, 'في الصفحة $1 رابطاً داخلياً و$2 رابطاً خارجياً.'],
+    [/^All ([\d,]+) images have alt attributes\.$/, 'كل الصور وعددها $1 تحمل خاصية alt.'],
+    [/^The certificate is valid for another ([\d,]+) days\.$/, 'تبقّى $1 يوماً على انتهاء صلاحية الشهادة وقت الفحص.'],
+    [/^The page lists ([\d,]+) language versions\.$/, 'الصفحة تسرد $1 نسخ لغوية.']
+  ];
+  function translate(text, isRecommendation=false) {
+    if (!ar || typeof text !== 'string') return text;
+    const dict = isRecommendation ? recommendations : exact;
+    if (Object.hasOwn(dict,text)) return dict[text];
+    for (const [pattern,replacement] of patterns) if (pattern.test(text)) return text.replace(pattern,replacement);
+    return text;
+  }
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  const lang = document.createElement('a');
+  lang.className = 'btn language-switch';
+  lang.textContent = t('English','العربية');
+  lang.lang = t('en','ar');
+  currentUrl.searchParams.set('lang',ar?'en':'ar');
+  lang.href = currentUrl.href;
+  document.querySelector('.top').append(lang);
   const main = document.querySelector('main');
   const nav = document.querySelector('.side');
   const header = document.querySelector('.actions');
+  document.querySelector('#print').textContent = t('حفظ PDF','Save PDF');
+  document.querySelector('#copy').textContent = t('نسخ الرابط','Copy link');
   const hostTag = document.querySelector('.brand .tag');
   main.replaceChildren();
   nav.hidden = true;
@@ -89,16 +133,16 @@ async function showLiveReport(id) {
   function checkDetails(check) {
     const details = Array.isArray(check.details) ? check.details.filter(block=>block && typeof block==='object').map(evidenceMarkup).join('') : '';
     return [
-      check.recommendation ? `<div class="fix"><small>HOW TO FIX</small><p dir="auto">${esc(check.recommendation)}</p></div>` : '',
+      check.recommendation ? `<div class="fix"><small>${t('طريقة الإصلاح','HOW TO FIX')}</small><p dir="auto">${esc(translate(check.recommendation,true))}</p></div>` : '',
       details ? `<div class="evidence">${details}</div>` : '',
-      details || check.recommendation ? '' : `<div class="fix"><small>RESULT</small><p dir="auto">${esc(check.summary)}</p></div>`
+      details || check.recommendation ? '' : `<div class="fix"><small>${t('النتيجة','RESULT')}</small><p dir="auto">${esc(translate(check.summary))}</p></div>`
     ].join('');
   }
   const states = {
-    pass:['p','✓','Passed'],
-    warn:['w','!','To improve'],
-    fail:['f','×','Failed'],
-    info:['i','i','Info']
+    pass:['p','✓',t('ناجح','Passed')],
+    warn:['w','!',t('تنبيه','To improve')],
+    fail:['f','×',t('بحاجة لإصلاح','Failed')],
+    info:['i','i',t('معلومة','Info')]
   };
   const stateFor = check => Object.hasOwn(states,check.status) ? states[check.status] : states.info;
   const dot = check => {
