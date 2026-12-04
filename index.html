@@ -475,8 +475,15 @@ async function showLiveReport(id) {
       rows.forEach((row,index)=>{row.open=printState.open[index]});
       printState=null;
     });
-    document.querySelector('#print').onclick=()=>window.print();
-  } catch(error) {
+const pdfButton = document.querySelector('#print');
+pdfButton.textContent = t('تحميل PDF', 'Download PDF');
+
+pdfButton.onclick = () => {
+  const url = new URL('/api/pdf', location.origin);
+  url.searchParams.set('id', id);
+  url.searchParams.set('lang', ar ? 'ar' : 'en');
+  location.assign(url.href);
+};  } catch(error) {
     main.replaceChildren(notice);
     notice.setAttribute('role','alert');
     notice.textContent=error instanceof SyntaxError?'الخادم لم يرجع تقرير JSON صالح.':error.message;
