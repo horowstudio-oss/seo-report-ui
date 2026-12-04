@@ -44,7 +44,26 @@
   .evidence-scroll tr{break-inside:avoid}
   .evidence-scroll th,.evidence-scroll td{padding:5px 7px}
 }
-</style></head>
+</style><style>
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  html, body { width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  html[dir="rtl"], html[dir="rtl"] body { direction: ltr; }
+  html[dir="rtl"] main { direction: rtl; }
+  .wrap.layout { display: block !important; box-sizing: border-box; width: 100% !important; max-width: 190mm !important; min-width: 0 !important; margin: 0 auto !important; padding: 0 !important; }
+  main, main * { min-width: 0 !important; }
+  main { inline-size: 100%; max-inline-size: 100%; contain: inline-size; }
+  .panel, .hero, .heroTop, .row, .sect-head, .check, .check summary, .evidence, .evidence-scroll, .report-extra, .share, .asset { max-inline-size: 100%; overflow-wrap: anywhere; }
+  .heroTop > div:first-child, .row > a, .check summary > div { flex: 1 1 0; }
+  .evidence-scroll table { width: 100%; max-width: 100%; table-layout: fixed; }
+  .evidence-scroll .compact-cell { width: 15mm; white-space: normal; }
+  .evidence-scroll th, .evidence-scroll td, .evidence-scroll td a, .evidence-code { overflow-wrap: anywhere; }
+  .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .live-metrics, .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  img { max-inline-size: 100%; }
+}
+</style>
+</head>
 <body><header class="wrap top"><a class="brand" href="#overall"><span class="logo" aria-hidden="true">✓</span><strong id="report-brand">تقرير فحص الموقع</strong><span class="tag">www.imtilak.ae/ar</span></a><div class="actions"><button class="btn" id="copy">Copy link</button><button class="btn primary" id="print">Save PDF</button></div></header>
 <div class="wrap layout">
 <nav class="side" aria-label="Report navigation"><a href="#overall"><strong>◉ &nbsp; Overall</strong><div class="muted">84 / 100 · B+</div></a><small>Categories</small><div id="nav"></div><small>Sharing</small><a href="#sharing"><strong>Share previews</strong></a></nav>
