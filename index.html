@@ -13,7 +13,22 @@
 .evidence-serp strong{display:block;color:#9dc8ff}.evidence-scroll{overflow:auto;padding:0}.evidence-scroll table{border-collapse:collapse;width:100%;font-size:13px}
 .evidence-scroll td,.evidence-scroll th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start}
 @media print{.evidence-scroll{overflow:visible}.evidence-scroll thead{display:table-header-group}.evidence-scroll tr{break-inside:avoid}.check{break-inside:auto}.check summary{break-after:avoid}}
-[dir=rtl] .check .fix{margin:0 30px 10px 0;border-left:0;border-right:2px solid var(--lime);border-radius:7px 0 0 7px}[dir=rtl] .evidence{margin:0 30px 12px 0}[dir=rtl] .sect-head .label{margin-left:0;margin-inline-start:auto}[dir=rtl] .hero .muted{unicode-bidi:plaintext}.language-switch{white-space:nowrap}.top .actions{margin-inline-start:auto}</style></head>
+[dir=rtl] .check .fix{margin:0 30px 10px 0;border-left:0;border-right:2px solid var(--lime);border-radius:7px 0 0 7px}[dir=rtl] .evidence{margin:0 30px 12px 0}[dir=rtl] .sect-head .label{margin-left:0;margin-inline-start:auto}[dir=rtl] .hero .muted{unicode-bidi:plaintext}.language-switch{white-space:nowrap}.top .actions{margin-inline-start:auto}
+.live-metrics{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+.report-data,.overview-description{margin-top:12px}
+.overview-description{color:var(--muted)}
+.report-extra{margin-top:12px;background:#0e1420;border:1px solid var(--line);border-radius:8px;padding:8px 11px;overflow-wrap:anywhere}
+.report-extra>summary{cursor:pointer;font-weight:bold}
+.report-extra>.evidence-grid,.report-extra>.evidence-scroll{margin-top:9px}
+.data-list{margin:0;padding-inline-start:1.2em}
+.asset,.asset .evidence-grid>div{min-width:0;overflow-wrap:anywhere}
+.asset .evidence-grid{grid-template-columns:1fr;margin-top:8px}
+.mock .preview-icon{display:inline-block;width:24px;height:24px;aspect-ratio:auto;object-fit:contain;vertical-align:middle;margin:0 6px 6px}
+.mock .preview-small{max-width:125px;aspect-ratio:1;object-fit:cover}
+.mock .preview-image,.asset .asset-image{object-fit:contain;max-height:250px}
+.share .report-extra{margin:8px}
+@media print{.share,.asset{break-inside:avoid}.report-extra{break-inside:auto}}
+</style></head>
 <body><header class="wrap top"><a class="brand" href="#overall"><span class="logo" aria-hidden="true">✓</span><strong id="report-brand">تقرير فحص الموقع</strong><span class="tag">www.imtilak.ae/ar</span></a><div class="actions"><button class="btn" id="copy">Copy link</button><button class="btn primary" id="print">Save PDF</button></div></header>
 <div class="wrap layout">
 <nav class="side" aria-label="Report navigation"><a href="#overall"><strong>◉ &nbsp; Overall</strong><div class="muted">84 / 100 · B+</div></a><small>Categories</small><div id="nav"></div><small>Sharing</small><a href="#sharing"><strong>Share previews</strong></a></nav>
@@ -162,6 +177,105 @@ async function showLiveReport(id) {
         return `<pre class="evidence-code">${esc(JSON.stringify(block,null,2))}</pre>`;
     }
   }
+  function fieldsMarkup(data) {
+    return Object.entries(data).map(([key, value]) => `<div><dt>${esc(key)}</dt><dd dir="auto">${dataMarkup(value)}</dd></div>`).join('');
+  }
+
+  function dataMarkup(value) {
+    if (Array.isArray(value)) {
+      if (!value.length) return '—';
+      return `<ul class="data-list">${value.map(item => `<li>${dataMarkup(item)}</li>`).join('')}</ul>`;
+    }
+    if (value && typeof value === 'object') return `<dl class="evidence-grid">${fieldsMarkup(value)}</dl>`;
+    if (typeof value === 'boolean') return value ? t('نعم','Yes') : t('لا','No');
+    return value == null ? '—' : valueMarkup(value);
+  }
+
+  function extraMarkup(data, handled = []) {
+    const rest = Object.fromEntries(Object.entries(data).filter(([key, value]) =>
+      !handled.includes(key) && value != null
+    ));
+    if (Object.keys(rest).length === 0) return '';
+    return `<details class="report-extra"><summary>${t('تفاصيل إضافية','Additional details')}</summary><dl class="evidence-grid">${fieldsMarkup(rest)}</dl></details>`;
+  }
+
+  function mediaMarkup(value, className = '') {
+    try {
+      const url = new URL(String(value ?? ''));
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+      return `<img src="${esc(url.href)}" class="${className}" alt="" referrerpolicy="no-referrer" decoding="async">`;
+    } catch {
+      return '';
+    }
+  }
+
+  function overviewMarkup(overview, duration) {
+    const { responseTimeMs, loadTimeMs, pageSizeBytes, requests, wordCount, htmlBytes, statusCode,
+      serverIp, technologies, topKeywords } = overview;
+    const time = ms => (ms / 1000).toLocaleString(ar ? 'ar' : 'en', { maximumFractionDigits: 2 }) + ' s';
+    const size = bytes => (bytes >= 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : (bytes / 1024).toFixed(1) + ' KB');
+    const metrics = [
+      [t('استجابة الخادم','Server response'),responseTimeMs,time],
+      [t('وقت التحميل','Download time'),loadTimeMs,time],
+      [t('حجم الصفحة','Page size'),pageSizeBytes,size],
+      [t('الطلبات','Requests'),requests,String],
+      [t('الكلمات','Words'),wordCount,String],
+      [t('حجم HTML','HTML size'),htmlBytes,size],
+      [t('حالة HTTP','HTTP status'),statusCode,String],
+      [t('مدة الفحص','Audit duration'),duration,time]
+    ].filter(([, value]) => Number.isFinite(value));
+    const tech = Array.isArray(technologies) ? technologies : [];
+    const words = Array.isArray(topKeywords) ? topKeywords : [];
+    return `
+      ${overview.favicon ? `<div class="tech report-data"><strong>${t('أيقونة الموقع','Site favicon')}</strong>${valueMarkup(overview.favicon)}</div>` : ''}
+      ${overview.description ? `<p class="overview-description" dir="auto">${esc(overview.description)}</p>` : ''}
+      ${metrics.length ? `<div class="metrics live-metrics">${metrics.map(([label,value,format])=>`<div><span>${label}</span><b dir="ltr">${esc(format(value))}</b></div>`).join('')}</div>` : ''}
+      ${tech.length ? `<div class="tech"><strong>${t('التقنيات','Technologies')}</strong>${tech.map(item=>`<span class="tag">${esc(item.name)}${item.category ? ' · '+esc(item.category) : ''}</span>`).join('')}</div>` : ''}
+      ${words.length ? `<div class="tech report-data"><strong>${t('الكلمات الأكثر تكراراً','Most frequent terms')}</strong>${words.map(item=>`<span class="tag" dir="auto">${esc(item.term)} <b>${esc(item.count)}</b></span>`).join('')}</div>` : ''}
+      ${serverIp ? `<p class="muted report-data">${t('عنوان الخادم','Server IP')} <bdi>${esc(serverIp)}</bdi></p>` : ''}
+      ${extraMarkup(overview,['title','description','favicon','responseTimeMs','loadTimeMs','pageSizeBytes','requests','wordCount','htmlBytes','statusCode','serverIp','technologies','topKeywords'])}`;
+  }
+
+  function sharingMarkup(sharing) {
+    const previews = Array.isArray(sharing.previews) ? sharing.previews : [];
+    const icons = Array.isArray(sharing.icons) ? sharing.icons : [];
+    const tags = Array.isArray(sharing.tags) ? sharing.tags : [];
+    const assets = [[t('صورة Open Graph','Open Graph image'),sharing.ogImage],
+      [t('صورة X','X image'),sharing.twitterImage],
+      ...icons.map(icon=>[icon.kind ?? t('أيقونة','Icon'),icon])].filter(([,asset])=>asset);
+    if (!Object.keys(sharing).length) return '';
+    const toneNames = {pass:t('ناجح','Passed'),warn:t('تنبيه','Warning'),fail:t('بحاجة لإصلاح','Failed'),info:t('معلومة','Info')};
+    const toneStyles = {pass:'p',warn:'w',fail:'f',info:'i'};
+    return `<section class="panel" id="live-sharing">
+      <div class="split"><h2>${t('معاينات المشاركة','Share previews')}</h2><small class="muted">${previews.length}</small></div>
+      ${previews.length ? `<div class="tabs report-data" id="live-share-tabs">
+      <button class="btn selected" data-share="all" aria-pressed="true">${t('الكل','All')}</button>
+      ${previews.map((preview,index)=>`<button class="btn" data-share="${index}" aria-pressed="false">${esc(preview.name ?? preview.platform)}</button>`).join('')}</div>
+      <div class="shares">${previews.map((preview,index)=>`<article class="share" data-preview="${index}">
+      <header><strong>${esc(preview.name ?? preview.platform)}</strong></header>
+      <div class="embed"><div class="mock">
+      ${mediaMarkup(preview.icon,'preview-icon')}
+      <small dir="auto">${esc(preview.siteName ?? preview.domain)}</small>
+      <small dir="auto">${esc(preview.displayUrl)}</small>
+      ${preview.title ? `<strong dir="auto">${esc(preview.title)}</strong>` : ''}
+      ${preview.description ? `<p dir="auto">${esc(preview.description)}</p>` : ''}
+      ${mediaMarkup(preview.image,preview.layout==='small'?'preview-small':'preview-image')}</div></div>
+      ${Array.isArray(preview.notes) ? preview.notes.map(note=>`<div class="share-note" dir="auto"><b class="tag ${Object.hasOwn(toneStyles,note.tone)?toneStyles[note.tone]:'i'}">${Object.hasOwn(toneNames,note.tone)?toneNames[note.tone]:esc(note.tone)}</b> ${esc(translate(note.text))}</div>`).join('') : ''}
+      ${extraMarkup(preview,['name','platform','siteName','domain','displayUrl','title','description','image','icon','layout','notes'])}
+      </article>`).join('')}</div>` : `<p class="muted report-data">${t('لم تتوفر معاينات لهذا التقرير.','No previews are available for this report.')}</p>`}
+      ${assets.length ? `<h3 class="subhead">${t('صور المشاركة والأيقونات','Share images and icons')}</h3>
+      <div class="assets">${assets.map(([label,asset])=>`<article class="asset"><strong>${esc(label)}</strong>
+      ${asset.ok === true ? mediaMarkup(asset.url,'asset-image') : ''}
+      <dl class="evidence-grid">${fieldsMarkup(asset)}</dl></article>`).join('')}</div>` : ''}
+      ${sharing.manifest ? `<h3 class="subhead">${t('ملف تعريف تطبيق الويب','Web app manifest')}</h3>
+      <dl class="evidence-grid">${fieldsMarkup(sharing.manifest)}</dl>` : ''}
+      ${sharing.themeColor ? `<p class="report-data">${t('لون الواجهة','Theme color')} <bdi>${esc(sharing.themeColor)}</bdi></p>` : ''}
+      ${tags.length ? `<details class="report-extra"><summary>${t('كل وسوم المشاركة والأيقونات','All social and icon tags')} <b>${tags.length}</b></summary>
+      ${evidenceMarkup({kind:'table',columns:[t('المجموعة','Group'),t('الوسم','Tag'),t('القيمة','Value')],rows:tags.map(tag=>[tag.group,tag.key,tag.value])})}</details>` : ''}
+      ${extraMarkup(sharing,['previews','icons','tags','ogImage','twitterImage','manifest','themeColor'])}
+      </section>`;
+  }
+
   function checkDetails(check) {
     const details = Array.isArray(check.details) ? check.details.filter(block=>block && typeof block==='object').map(evidenceMarkup).join('') : '';
     return [
@@ -218,21 +332,25 @@ async function showLiveReport(id) {
     const url = report.finalUrl ?? report.url;
     const date = new Date(report.createdAt);
     const formatted = Number.isNaN(date.valueOf())?'':date.toLocaleString('en-GB');
+    const overview = report.overview ?? {};
+    const sharing = report.sharing ?? {};
     document.title = brand+' — '+domain;
     hostTag.textContent = domain;
     const metric = (label,value)=>`<div><span>${label}</span><b>${esc(value)}</b></div>`;
     main.innerHTML = `
       <section class="panel hero" id="overall"><div class="heroTop"><div>
       <p class="overline">${t('تقرير فحص السيو','SEO report')} ${formatted?'· '+esc(formatted):''}</p>
-      <h1>${esc(domain)}</h1><p class="muted" style="overflow-wrap:anywhere">${esc(url)}</p>
+      <h1 dir="auto">${esc(overview.title ?? domain)}</h1><p class="muted" style="overflow-wrap:anywhere">${esc(url)}</p>
+      ${report.url && report.url !== url ? `<p class="muted" style="overflow-wrap:anywhere">${t('الرابط المدخل','Submitted URL')} <bdi>${esc(report.url)}</bdi></p>` : ''}
       <p style="margin-top:12px">${needsWork.length} ${t('ملاحظة تحتاج متابعة','things to improve')}</p></div>
       ${ring(report.score,report.grade)}</div>
       <div class="metrics">${metric(t('الفحوصات','Checks'),checks.length)}${metric(t('ناجح','Passed'),passed)}
-      ${metric(t('بحاجة لمتابعة','Needs work'),needsWork.length)}${metric(t('الأقسام','Categories'),groups.length)}</div></section>
+      ${metric(t('بحاجة لمتابعة','Needs work'),needsWork.length)}${metric(t('الأقسام','Categories'),groups.length)}</div>${overviewMarkup(overview,report.durationMs)}</section>
       ${priority.length?`<section class="panel"><div class="split"><h2>${t('أولويات الإصلاح','Fix these first')}</h2><small class="muted">${t('أهم','Top')} ${priority.length} ${t('من','of')} ${needsWork.length}</small></div>
       ${priority.map((check,index)=>`<div class="row"><small>${index+1}</small>${dot(check)}
       <a href="#${check.anchor}"><strong>${esc(checkTitle(check))}</strong><p>${esc(translate(check.summary))}</p></a>
       ${check.priority?`<span class="tag">${esc(check.priority)} priority</span>`:''}</div>`).join('')}</section>`:''}
+      ${sharingMarkup(sharing)}
       <div class="tabs" id="live-filters" style="margin:15px 0">
       <button class="btn selected" data-filter="all" aria-pressed="true">${t('كل الفحوصات','All checks')} &nbsp; ${checks.length}</button>
       <button class="btn" data-filter="needs" aria-pressed="false">${t('بحاجة لمتابعة','Needs work')} &nbsp; ${needsWork.length}</button>
@@ -249,6 +367,12 @@ async function showLiveReport(id) {
       <footer class="foot">${esc(brand)}</footer>`;
     nav.innerHTML = `<a href="#overall"><strong>◉ &nbsp; ${t('الملخّص','Overall')}</strong><div class="muted">${esc(report.score)} / 100</div></a><small>${t('الأقسام','Categories')}</small>
     ${groups.map((group,index)=>`<a href="#category-${index}"><div class="widget"><div class="range"><strong>${esc(categoryName(group))}</strong></div><span class="sideGrade">${esc(group.grade)}</span></div></a>`).join('')}`;
+    if (document.querySelector('#live-sharing')) {
+      const link = document.createElement('a');
+      link.href = '#live-sharing';
+      link.textContent = t('معاينات المشاركة','Share previews');
+      nav.append(link);
+    }
     nav.hidden = false;
     header.hidden = false;
     hostTag.hidden = false;
@@ -276,15 +400,36 @@ async function showLiveReport(id) {
       try { await navigator.clipboard.writeText(location.href.split('#')[0]);document.querySelector('#copy').textContent='Copied'; }
       catch { window.prompt('Copy this report link',location.href.split('#')[0]); }
     };
+    const shareTabs = document.querySelector('#live-share-tabs');
+    const previews = [...main.querySelectorAll('[data-preview]')];
+    function applyShareFilter(button) {
+      shareTabs.querySelectorAll('button').forEach(item => {
+        item.classList.toggle('selected',item === button);
+        item.setAttribute('aria-pressed',String(item === button));
+      });
+      previews.forEach(card => { card.hidden = button.dataset.share !== 'all' && card.dataset.preview !== button.dataset.share; });
+    }
+    shareTabs?.addEventListener('click',event => {
+      const button = event.target.closest('button');
+      if (button) applyShareFilter(button);
+    });
     let printState;
     window.addEventListener('beforeprint',()=>{
       if(printState)return;
-      printState={filter:filterBar.querySelector('.selected'),open:rows.map(row=>row.open)};
+      printState={filter:filterBar.querySelector('.selected'),open:rows.map(row=>row.open),
+        share:shareTabs?.querySelector('.selected'),
+        extras:[...main.querySelectorAll('.report-extra')].map(section=>[section,section.open])};
+      if (shareTabs) applyShareFilter(shareTabs.firstElementChild);
+      printState.extras.forEach(([section])=>{section.open=true});
       applyFilter(allButton);rows.forEach(row=>{row.open=true});
     });
     window.addEventListener('afterprint',()=>{
       if(!printState)return;
-      applyFilter(printState.filter);rows.forEach((row,index)=>{row.open=printState.open[index]});printState=null;
+      applyFilter(printState.filter);
+      if (printState.share) applyShareFilter(printState.share);
+      printState.extras.forEach(([section,open])=>{section.open=open});
+      rows.forEach((row,index)=>{row.open=printState.open[index]});
+      printState=null;
     });
     document.querySelector('#print').onclick=()=>window.print();
   } catch(error) {
