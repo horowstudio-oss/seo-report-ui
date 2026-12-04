@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/reports/:id",
+      "destination": "https://open-seo-eight-tau.vercel.app/api/reports/:id"
+    }
+  ]
+}
