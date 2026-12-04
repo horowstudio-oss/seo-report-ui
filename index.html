@@ -28,6 +28,22 @@
 .mock .preview-image,.asset .asset-image{object-fit:contain;max-height:250px}
 .share .report-extra{margin:8px}
 @media print{.share,.asset{break-inside:avoid}.report-extra{break-inside:auto}}
+
+.ring b{direction:ltr}
+.evidence-scroll .compact-cell{min-width:4.15em;white-space:nowrap;overflow-wrap:normal}
+.evidence-scroll .url-cell{overflow-wrap:anywhere;word-break:normal}
+.evidence-scroll td.url-cell a{overflow-wrap:anywhere}
+@media print{
+  .check:target{outline:none}
+  .shares,.assets{display:block}
+  .share,.asset{display:block;margin:0 0 7px;break-inside:avoid}
+  .share .embed{padding:7px}.share .mock{padding:8px}
+  .mock .preview-image,.mock .preview-small,.asset .asset-image{max-height:85px;width:auto;max-width:100%;aspect-ratio:auto}
+  .asset .evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .subhead{break-after:avoid}
+  .evidence-scroll tr{break-inside:avoid}
+  .evidence-scroll th,.evidence-scroll td{padding:5px 7px}
+}
 </style></head>
 <body><header class="wrap top"><a class="brand" href="#overall"><span class="logo" aria-hidden="true">✓</span><strong id="report-brand">تقرير فحص الموقع</strong><span class="tag">www.imtilak.ae/ar</span></a><div class="actions"><button class="btn" id="copy">Copy link</button><button class="btn primary" id="print">Save PDF</button></div></header>
 <div class="wrap layout">
@@ -146,7 +162,9 @@ async function showLiveReport(id) {
     try {
       const url = new URL(text);
       if (['http:','https:'].includes(url.protocol)) {
-        return `<a class="evidence-link" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(text)}</a>`;
+        let label = text;
+        try { label = decodeURI(text); } catch {}
+        return `<a class="evidence-link" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(label)}</a>`;
       }
     } catch {}
     return esc(text);
@@ -171,7 +189,14 @@ async function showLiveReport(id) {
       case 'table': {
         const columns = Array.isArray(block.columns) ? block.columns : [];
         const rows = Array.isArray(block.rows) ? block.rows : [];
-        return `<div class="evidence-scroll" tabindex="0"><table><thead><tr>${columns.map(col=>`<th scope="col">${esc(col)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td dir="auto">${valueMarkup(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        const labels = {Link:'الرابط',Status:'الحالة',Type:'النوع'};
+        const columnClass = column => column === 'Link' ? 'url-cell' : ['Status','Type'].includes(column) ? 'compact-cell' : '';
+        const cellValue = (cell, column) => {
+          if (ar && column === 'Type' && cell === 'Internal') return 'داخلي';
+          if (ar && column === 'Type' && cell === 'External') return 'خارجي';
+          return valueMarkup(cell);
+        };
+        return `<div class="evidence-scroll" tabindex="0"><table><thead><tr>${columns.map(col=>`<th scope="col" class="${columnClass(col)}">${esc(ar && Object.hasOwn(labels,col) ? labels[col] : col)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((cell,index)=>`<td dir="auto" class="${columnClass(columns[index])}">${cellValue(cell,columns[index])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       default:
         return `<pre class="evidence-code">${esc(JSON.stringify(block,null,2))}</pre>`;
@@ -298,7 +323,7 @@ async function showLiveReport(id) {
   const ring = (score,grade,small=false) => {
     if (typeof score !== 'number' || !Number.isFinite(score)) return '';
     const percent = Math.max(0,Math.min(100,score));
-    return `<div class="ring ${small?'mini':''}" style="--score:${percent};--tone:${percent<80?'#da9a22':'#1daa84'}"><div><b>${esc(grade ?? score)}</b><span>${score} / 100</span></div></div>`;
+    return `<div class="ring ${small?'mini':''}" style="--score:${percent};--tone:${percent<80?'#da9a22':'#1daa84'}"><div><b>${esc(grade ?? score)}</b><span dir="ltr">${score} / 100</span></div></div>`;
   };
 
   try {
