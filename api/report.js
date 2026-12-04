@@ -1,35 +1,44 @@
 function json(body, status = 200) {
-  return Response.json(body, {
-    status,
-    headers: { 'Cache-Control': 'no-store' },
-  });
+  return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-function displayText(value) {
-  if (typeof value !== 'string') return value;
-  if (/^https?:\/\/\S+$/i.test(value)) return value;
-  return value.replace(/\bopen[ -]?seo\b/gi, 'the audit tool');
-}
-
-function displayDetails(details) {
-  if (typeof details === 'string') return displayText(details);
-  if (Array.isArray(details)) return details.map(displayDetails);
-  if (details && typeof details === 'object') {
+function publicValue(value) {
+  if (typeof value === 'string') {
+    if (/^https?:\/\/\S+$/i.test(value)) return value;
+    return value.replace(/\bopen[ -]?seo\b/gi, 'the audit tool');
+  }
+  if (Array.isArray(value)) return value.map(publicValue);
+  if (value && typeof value === 'object') {
     return Object.fromEntries(
-      Object.entries(details).map(([key, value]) => [key, displayDetails(value)])
+      Object.entries(value).map(([key, item]) => [key, publicValue(item)])
     );
   }
-  return details;
+  return value;
+}
+
+function publicReport(report) {
+  const {
+    id, url, finalUrl, domain, createdAt, durationMs, score, grade,
+    overview, sharing, categories = [], checks
+  } = report;
+
+  return publicValue({
+    id, url, finalUrl, domain, createdAt, durationMs, score, grade, overview, sharing,
+    categories: categories.map(({ id, name, score, grade, counts }) => ({
+      id, name, score, grade, counts
+    })),
+    checks: checks.map(({ id, category, title, status, priority, weight, summary, recommendation, details }) => ({
+      id, category, title, status, priority, weight, summary, recommendation, details
+    }))
+  });
 }
 
 export default {
   async fetch(request) {
-    if (request.method !== 'GET') {
-      return json({ error: 'Method not allowed' }, 405);
-    }
+    if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
 
     const id = new URL(request.url).searchParams.get('id');
-    if (!id || !/^[a-zA-Z0-9_-]{1,80}$/.test(id)) {
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id ?? '')) {
       return json({ error: 'Invalid report ID' }, 400);
     }
 
@@ -41,45 +50,19 @@ export default {
       const response = await globalThis.fetch(endpoint, {
         headers: { Accept: 'application/json' },
         redirect: 'error',
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(10000)
       });
 
       if (response.status === 404) return json({ error: 'Report not found' }, 404);
       if (!response.ok) return json({ error: 'Report service unavailable' }, 502);
 
       const report = await response.json();
-      if (report.id !== id || !Array.isArray(report.checks)) {
-        return json({ error: 'Invalid report data' }, 502);
-      }
+      if (report.id !== id) return json({ error: 'Invalid report data' }, 502);
+      if (!Array.isArray(report.checks)) return json({ error: 'Invalid report data' }, 502);
 
-      return json({
-        id: report.id,
-        url: report.url,
-        finalUrl: report.finalUrl,
-        domain: report.domain,
-        createdAt: report.createdAt,
-        score: report.score,
-        grade: report.grade,
-        categories: (report.categories ?? []).map(category => ({
-          id: category.id,
-          name: displayText(category.name),
-          score: category.score,
-          grade: category.grade,
-        })),
-        checks: report.checks.map(check => ({
-          id: check.id,
-          category: check.category,
-          title: displayText(check.title),
-          status: check.status,
-          priority: check.priority,
-          weight: check.weight,
-          summary: displayText(check.summary),
-          recommendation: displayText(check.recommendation),
-          details: displayDetails(check.details),
-        })),
-      });
+      return json(publicReport(report));
     } catch {
       return json({ error: 'Could not load report' }, 502);
     }
-  },
+  }
 };
