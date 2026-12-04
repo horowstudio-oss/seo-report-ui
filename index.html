@@ -45,6 +45,31 @@ async function showLiveReport(id) {
   const categoryName = group => (ar && Object.hasOwn(categoryNames,group.id) ? categoryNames[group.id] : group.name ?? group.id);
   const checkTitle = check => (ar && Object.hasOwn(titleNames,check.id) ? titleNames[check.id] : check.title);
   const patterns = [
+    [/^([\d,]+) broken links out of ([\d,]+) links checked\.?$/i,'تم العثور على $1 رابط معطوب من أصل $2 رابط تم فحصه.'],
+    [/^The meta description is ([\d,]+) characters, a good length\.$/,'طول وصف الميتا $1 حرفاً، وهو طول مناسب بحسب الفحص.'],
+    [/^The page uses ([\d,]+) headings in a clear order\.$/,'تستخدم الصفحة $1 عنواناً بترتيب واضح.'],
+    [/^([\d,]+) of ([\d,]+) images have no alt attribute\.$/i,'عدد الصور بلا خاصية alt هو $1 من أصل $2.'],
+    [/^The viewport stops people from zooming in\.$/,'إعدادات عرض الصفحة تمنع المستخدم من التكبير.'],
+    [/^([\d,]+) images or media files load over insecure HTTP\.$/i,'يتم تحميل $1 من الصور أو ملفات الوسائط عبر اتصال HTTP غير آمن.'],
+    [/^The share image is only ([\d×x]+), too small for most platforms\.$/,'أبعاد صورة المشاركة $1 فقط، وهي صغيرة لمعظم المنصات.'],
+    [/^The site sends ([\d,]+) of ([\d,]+) recommended security headers\.$/,'يرسل الموقع $1 من أصل $2 من ترويسات الأمان الموصى بها.'],
+    [/^The page is compressed with (.+)\.$/,'الصفحة مضغوطة باستخدام $1.'],
+    [/^([\d,]+)% of files are cached for a week or more\.$/i,'يُخزَّن $1% من الملفات مؤقتاً لمدة أسبوع أو أكثر.'],
+    [/^The page has ([\d,]+) elements\.$/,'تضم الصفحة $1 عنصر HTML.'],
+    [/^([\d,]+) elements use inline styles\.$/i,'يستخدم $1 من العناصر أنماط CSS مضمّنة.'],
+    [/^The page uses ([^.]+)\.$/,'تستخدم الصفحة $1.'],
+    [/^The page has no theme-color\.$/,'الصفحة لا تحدّد لون الواجهة.'],
+    [/^The site doesn't link a web app manifest\.$/,'الموقع لا يشير إلى ملف تعريف تطبيق ويب.'],
+    [/^The site does not send a Strict-Transport-Security header\.$/,'الموقع لا يرسل ترويسة Strict-Transport-Security.'],
+    [/^The page doesn't set cookies when it loads\.$/,'الصفحة لا تضبط ملفات ارتباط عند تحميلها.'],
+    [/^The page has ([\d,]+) links with no text or label\.$/,'تضم الصفحة $1 رابط بلا نص أو تسمية.'],
+    [/^Every main Open Graph tag is set\.$/,'وسوم Open Graph الأساسية موجودة.'],
+    [/^Served by (.+)\.$/,'يُخدَم الموقع بواسطة $1.'],
+    [/^Use a ([\d×x]+) image\.$/,'استخدم صورة بأبعاد $1.'],
+    [/^Fix or remove broken links\..*$/,'أصلح الروابط المعطوبة أو أزلها حتى لا يصل الزوار إلى صفحات لا تعمل.'],
+    [/^Add the missing headers at your server or CDN\..*$/,'أضف ترويسات الأمان الناقصة على الخادم أو شبكة CDN.'],
+    [/^Shrink images, cut unused scripts and serve files from a CDN\..*$/,'خفّض حجم الصور، وأزل ملفات JavaScript غير المستخدمة، وقدّم الملفات عبر CDN.'],
+
     [/^The title is short: ([\d,]+) characters\.$/, 'عنوان الصفحة قصير، طوله $1 حرفاً.'],
     [/^The meta description is ([\d,]+) characters, so it will be cut off\.$/, 'طول وصف الميتا $1 حرفاً وقد يظهر مقتطعاً.'],
     [/^The server took ([\d.]+) s to start sending the page\.$/, 'بدأ الخادم بإرسال الصفحة بعد $1 ثانية.'],
@@ -191,32 +216,32 @@ async function showLiveReport(id) {
     const metric = (label,value)=>`<div><span>${label}</span><b>${esc(value)}</b></div>`;
     main.innerHTML = `
       <section class="panel hero" id="overall"><div class="heroTop"><div>
-      <p class="overline">SEO report ${formatted?'· '+esc(formatted):''}</p>
+      <p class="overline">${t('تقرير فحص السيو','SEO report')} ${formatted?'· '+esc(formatted):''}</p>
       <h1>${esc(domain)}</h1><p class="muted" style="overflow-wrap:anywhere">${esc(url)}</p>
-      <p style="margin-top:12px">${needsWork.length} things to improve</p></div>
+      <p style="margin-top:12px">${needsWork.length} ${t('ملاحظة تحتاج متابعة','things to improve')}</p></div>
       ${ring(report.score,report.grade)}</div>
-      <div class="metrics">${metric('Checks',checks.length)}${metric('Passed',passed)}
-      ${metric('Needs work',needsWork.length)}${metric('Categories',groups.length)}</div></section>
-      ${priority.length?`<section class="panel"><div class="split"><h2>Fix these first</h2><small class="muted">Top ${priority.length} of ${needsWork.length}</small></div>
+      <div class="metrics">${metric(t('الفحوصات','Checks'),checks.length)}${metric(t('ناجح','Passed'),passed)}
+      ${metric(t('بحاجة لمتابعة','Needs work'),needsWork.length)}${metric(t('الأقسام','Categories'),groups.length)}</div></section>
+      ${priority.length?`<section class="panel"><div class="split"><h2>${t('أولويات الإصلاح','Fix these first')}</h2><small class="muted">${t('أهم','Top')} ${priority.length} ${t('من','of')} ${needsWork.length}</small></div>
       ${priority.map((check,index)=>`<div class="row"><small>${index+1}</small>${dot(check)}
-      <a href="#${check.anchor}"><strong>${esc(check.title)}</strong><p>${esc(check.summary)}</p></a>
+      <a href="#${check.anchor}"><strong>${esc(checkTitle(check))}</strong><p>${esc(translate(check.summary))}</p></a>
       ${check.priority?`<span class="tag">${esc(check.priority)} priority</span>`:''}</div>`).join('')}</section>`:''}
       <div class="tabs" id="live-filters" style="margin:15px 0">
-      <button class="btn selected" data-filter="all" aria-pressed="true">All checks &nbsp; ${checks.length}</button>
-      <button class="btn" data-filter="needs" aria-pressed="false">Needs work &nbsp; ${needsWork.length}</button>
-      <button class="btn" data-filter="pass" aria-pressed="false">Passed &nbsp; ${passed}</button></div>
+      <button class="btn selected" data-filter="all" aria-pressed="true">${t('كل الفحوصات','All checks')} &nbsp; ${checks.length}</button>
+      <button class="btn" data-filter="needs" aria-pressed="false">${t('بحاجة لمتابعة','Needs work')} &nbsp; ${needsWork.length}</button>
+      <button class="btn" data-filter="pass" aria-pressed="false">${t('ناجح','Passed')} &nbsp; ${passed}</button></div>
       ${groups.map((group,index)=>`<section class="panel report-cat" id="category-${index}"><div class="sect-head">
-      <div class="sectionTitle"><h2>${esc(group.name ?? group.id)}</h2></div>
+      <div class="sectionTitle"><h2>${esc(categoryName(group))}</h2></div>
       <div class="label">${Object.entries(states).map(([key,[style,,label]])=>{
         const count=group.checks.filter(check=>check.status===key).length;
         return count?`<span class="tag ${style}">${count} ${label}</span>`:'';
       }).join('')}</div>${ring(group.score,group.grade,true)}</div>
       ${group.checks.map(check=>`<details class="check" id="${check.anchor}" data-state="${esc(check.status)}" ${check.status==='fail'?'open':''}>
-      <summary>${dot(check)}<div><strong>${esc(check.title)}</strong><p>${esc(check.summary)}</p></div></summary>
+      <summary>${dot(check)}<div><strong>${esc(checkTitle(check))}</strong><p>${esc(translate(check.summary))}</p></div></summary>
       ${checkDetails(check)}</details>`).join('')}</section>`).join('')}
-      <footer class="foot">OpenSEO report</footer>`;
-    nav.innerHTML = `<a href="#overall"><strong>◉ &nbsp; Overall</strong><div class="muted">${esc(report.score)} / 100</div></a><small>Categories</small>
-    ${groups.map((group,index)=>`<a href="#category-${index}"><div class="widget"><div class="range"><strong>${esc(group.name ?? group.id)}</strong></div><span class="sideGrade">${esc(group.grade)}</span></div></a>`).join('')}`;
+      <footer class="foot">${t('مصدر التقرير OpenSEO','OpenSEO report')}</footer>`;
+    nav.innerHTML = `<a href="#overall"><strong>◉ &nbsp; ${t('الملخّص','Overall')}</strong><div class="muted">${esc(report.score)} / 100</div></a><small>${t('الأقسام','Categories')}</small>
+    ${groups.map((group,index)=>`<a href="#category-${index}"><div class="widget"><div class="range"><strong>${esc(categoryName(group))}</strong></div><span class="sideGrade">${esc(group.grade)}</span></div></a>`).join('')}`;
     nav.hidden = false;
     header.hidden = false;
     hostTag.hidden = false;
