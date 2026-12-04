@@ -18,6 +18,158 @@
 <div class="tabs" id="checkTabs" style="margin:15px 0"></div><div id="sections"></div>
 <footer class="foot">OpenSEO report · Snapshot from 4 Dec 2026</footer></main></div>
 <script>
+(() => {
+const reportId = new URLSearchParams(location.search).get('report');
+if (reportId !== null) {
+  showLiveReport(reportId);
+  return;
+}
+async function showLiveReport(id) {
+  const main = document.querySelector('main');
+  const nav = document.querySelector('.side');
+  const header = document.querySelector('.actions');
+  const hostTag = document.querySelector('.brand .tag');
+  main.replaceChildren();
+  nav.hidden = true;
+  header.hidden = true;
+  hostTag.hidden = true;
+  const notice = document.createElement('section');
+  notice.className = 'panel';
+  notice.setAttribute('role','status');
+  notice.textContent = 'جارٍ تحميل التقرير…';
+  main.append(notice);
+
+  const esc = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;')
+    .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  const states = {
+    pass:['p','✓','Passed'],
+    warn:['w','!','To improve'],
+    fail:['f','×','Failed'],
+    info:['i','i','Info']
+  };
+  const stateFor = check => Object.hasOwn(states,check.status) ? states[check.status] : states.info;
+  const dot = check => {
+    const [style,symbol,label] = stateFor(check);
+    return `<span class="state ${style}" aria-label="${label}">${symbol}</span>`;
+  };
+  const ring = (score,grade,small=false) => {
+    if (typeof score !== 'number' || !Number.isFinite(score)) return '';
+    const percent = Math.max(0,Math.min(100,score));
+    return `<div class="ring ${small?'mini':''}" style="--score:${percent};--tone:${percent<80?'#da9a22':'#1daa84'}"><div><b>${esc(grade ?? score)}</b><span>${score} / 100</span></div></div>`;
+  };
+
+  try {
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) throw new Error('معرّف التقرير غير صالح.');
+    const response = await fetch('/api/reports/'+encodeURIComponent(id), {
+      headers: {Accept:'application/json'}, cache:'no-store'
+    });
+    if (response.status === 404) throw new Error('التقرير غير موجود. تأكد من رابط التقرير أو أعد الفحص.');
+    if (!response.ok) throw new Error('تعذّر تحميل التقرير من خدمة الفحص.');
+    const report = await response.json();
+    if (!Array.isArray(report.checks) || report.id !== id) {
+      throw new Error('البيانات المستلمة لا تطابق التقرير المطلوب.');
+    }
+    const checks = report.checks.map((check,index)=>({...check,anchor:'check-'+index}));
+    const categories = new Map((report.categories ?? []).map(category=>[category.id,{...category,checks:[]}]));
+    for (const check of checks) {
+      const key = check.category ?? 'other';
+      if (!categories.has(key)) categories.set(key,{name:key==='other'?'Other checks':key,checks:[]});
+      categories.get(key).checks.push(check);
+    }
+    const groups = Array.from(categories.values()).filter(group=>group.checks.length);
+    const needsWork = checks.filter(check=>['warn','fail'].includes(check.status));
+    const passed = checks.filter(check=>check.status==='pass').length;
+    const ranks = new Map([['high',0],['medium',1],['low',2]]);
+    const priority = [...needsWork].sort((a,b)=>
+      (ranks.get(a.priority) ?? 3)-(ranks.get(b.priority) ?? 3)
+      || Number(b.status==='fail')-Number(a.status==='fail')
+      || (Number(b.weight)||0)-(Number(a.weight)||0)
+    ).slice(0,10);
+    const domain = report.domain ?? report.finalUrl ?? report.url ?? 'SEO report';
+    const url = report.finalUrl ?? report.url;
+    const date = new Date(report.createdAt);
+    const formatted = Number.isNaN(date.valueOf())?'':date.toLocaleString('en-GB');
+    document.title = 'OpenSEO Report — '+domain;
+    hostTag.textContent = domain;
+    const metric = (label,value)=>`<div><span>${label}</span><b>${esc(value)}</b></div>`;
+    main.innerHTML = `
+      <section class="panel hero" id="overall"><div class="heroTop"><div>
+      <p class="overline">SEO report ${formatted?'· '+esc(formatted):''}</p>
+      <h1>${esc(domain)}</h1><p class="muted" style="overflow-wrap:anywhere">${esc(url)}</p>
+      <p style="margin-top:12px">${needsWork.length} things to improve</p></div>
+      ${ring(report.score,report.grade)}</div>
+      <div class="metrics">${metric('Checks',checks.length)}${metric('Passed',passed)}
+      ${metric('Needs work',needsWork.length)}${metric('Categories',groups.length)}</div></section>
+      ${priority.length?`<section class="panel"><div class="split"><h2>Fix these first</h2><small class="muted">Top ${priority.length} of ${needsWork.length}</small></div>
+      ${priority.map((check,index)=>`<div class="row"><small>${index+1}</small>${dot(check)}
+      <a href="#${check.anchor}"><strong>${esc(check.title)}</strong><p>${esc(check.summary)}</p></a>
+      ${check.priority?`<span class="tag">${esc(check.priority)} priority</span>`:''}</div>`).join('')}</section>`:''}
+      <div class="tabs" id="live-filters" style="margin:15px 0">
+      <button class="btn selected" data-filter="all" aria-pressed="true">All checks &nbsp; ${checks.length}</button>
+      <button class="btn" data-filter="needs" aria-pressed="false">Needs work &nbsp; ${needsWork.length}</button>
+      <button class="btn" data-filter="pass" aria-pressed="false">Passed &nbsp; ${passed}</button></div>
+      ${groups.map((group,index)=>`<section class="panel report-cat" id="category-${index}"><div class="sect-head">
+      <div class="sectionTitle"><h2>${esc(group.name ?? group.id)}</h2></div>
+      <div class="label">${Object.entries(states).map(([key,[style,,label]])=>{
+        const count=group.checks.filter(check=>check.status===key).length;
+        return count?`<span class="tag ${style}">${count} ${label}</span>`:'';
+      }).join('')}</div>${ring(group.score,group.grade,true)}</div>
+      ${group.checks.map(check=>`<details class="check" id="${check.anchor}" data-state="${esc(check.status)}" ${check.status==='fail'?'open':''}>
+      <summary>${dot(check)}<div><strong>${esc(check.title)}</strong><p>${esc(check.summary)}</p></div></summary>
+      <div class="fix"><small>${check.recommendation?'HOW TO FIX':'RESULT'}</small><p>${esc(check.recommendation ?? check.summary)}</p></div></details>`).join('')}</section>`).join('')}
+      <footer class="foot">OpenSEO report</footer>`;
+    nav.innerHTML = `<a href="#overall"><strong>◉ &nbsp; Overall</strong><div class="muted">${esc(report.score)} / 100</div></a><small>Categories</small>
+    ${groups.map((group,index)=>`<a href="#category-${index}"><div class="widget"><div class="range"><strong>${esc(group.name ?? group.id)}</strong></div><span class="sideGrade">${esc(group.grade)}</span></div></a>`).join('')}`;
+    nav.hidden = false;
+    header.hidden = false;
+    hostTag.hidden = false;
+    const filterBar = document.querySelector('#live-filters');
+    const allButton = filterBar.querySelector('[data-filter=all]');
+    const sections = [...main.querySelectorAll('.report-cat')];
+    const rows = [...main.querySelectorAll('.check')];
+    function applyFilter(button) {
+      filterBar.querySelectorAll('button').forEach(item=>{
+        item.classList.toggle('selected',item===button);
+        item.setAttribute('aria-pressed',String(item===button));
+      });
+      const mode=button.dataset.filter;
+      for(const row of rows) row.hidden=mode!=='all' && (mode==='needs'?!['fail','warn'].includes(row.dataset.state):row.dataset.state!==mode);
+      for(const section of sections) section.hidden=[...section.querySelectorAll('.check')].every(row=>row.hidden);
+    }
+    filterBar.addEventListener('click',event=>{const btn=event.target.closest('button');if(btn)applyFilter(btn)});
+    main.addEventListener('click',event=>{
+      const link=event.target.closest('a[href^="#check-"]');
+      if(!link)return;
+      applyFilter(allButton);
+      document.getElementById(link.hash.slice(1)).open=true;
+    });
+    document.querySelector('#copy').onclick=async()=>{
+      try { await navigator.clipboard.writeText(location.href.split('#')[0]);document.querySelector('#copy').textContent='Copied'; }
+      catch { window.prompt('Copy this report link',location.href.split('#')[0]); }
+    };
+    document.querySelector('#json').onclick=()=>{
+      const file=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+      const link=document.createElement('a'); link.href=file;link.download='seo-report-'+id+'.json';link.click();
+      setTimeout(()=>URL.revokeObjectURL(file),2000);
+    };
+    let printState;
+    window.addEventListener('beforeprint',()=>{
+      if(printState)return;
+      printState={filter:filterBar.querySelector('.selected'),open:rows.map(row=>row.open)};
+      applyFilter(allButton);rows.forEach(row=>{row.open=true});
+    });
+    window.addEventListener('afterprint',()=>{
+      if(!printState)return;
+      applyFilter(printState.filter);rows.forEach((row,index)=>{row.open=printState.open[index]});printState=null;
+    });
+    document.querySelector('#print').onclick=()=>window.print();
+  } catch(error) {
+    main.replaceChildren(notice);
+    notice.setAttribute('role','alert');
+    notice.textContent=error instanceof SyntaxError?'الخادم لم يرجع تقرير JSON صالح.':error.message;
+  }
+}
+
 const groups = [
 ['السيو داخل الصفحة','On-page SEO',`
 w~عنوان الصفحة~Title tag~العنوان قصير، 24 حرفاً.~راجع العنوان ووضّح موضوع الصفحة ضمنه.
@@ -168,4 +320,5 @@ let previousPrint;
 window.addEventListener('beforeprint',()=>{if(previousPrint)return;const rows=Array.from(document.querySelectorAll('.check'));previousPrint={check:el('checkTabs').querySelector('.selected'),share:el('shareTabs').querySelector('.selected'),open:rows.map(row=>row.open)};filterChecks(el('checkTabs').firstElementChild);el('shareTabs').firstElementChild.click();rows.forEach(row=>{row.open=true})});
 window.addEventListener('afterprint',()=>{if(!previousPrint)return;filterChecks(previousPrint.check);previousPrint.share.click();document.querySelectorAll('.check').forEach((row,index)=>{row.open=previousPrint.open[index]});previousPrint=null});
 el('print').onclick=()=>window.print();
+})();
 </script></body></html>
