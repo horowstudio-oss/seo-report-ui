@@ -44,8 +44,13 @@ function publicReport(report) {
 async function loadUxReport(id) {
   const webhookUrl = process.env.UX_REPORT_WEBHOOK_URL;
   const webhookKey = process.env.UX_REPORT_WEBHOOK_KEY;
-  if (!webhookUrl || !webhookKey) return null;
-
+  if (!webhookUrl || !webhookKey) {
+  console.warn('[UX] Missing configuration', {
+    hasUrl: Boolean(webhookUrl),
+    hasKey: Boolean(webhookKey)
+  });
+  return null;
+}
   try {
     const endpoint = new URL(webhookUrl);
     endpoint.searchParams.set('report_id', id);
@@ -58,7 +63,7 @@ async function loadUxReport(id) {
       redirect: 'error',
       signal: AbortSignal.timeout(5000)
     });
-
+    console.info('[UX] Webhook HTTP status', response.status);  
     if (!response.ok) return null;
 
     const result = await response.json();
