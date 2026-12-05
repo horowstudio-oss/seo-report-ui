@@ -1,19 +1,165 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>تقرير فحص الموقع</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تقرير فحص الموقع</title>
 <style>
-:root{color-scheme:dark;--base:#0b0f18;--card:#131927;--line:#232b3e;--text:#eef3fb;--muted:#a2b1c8;--green:#1daa84;--lime:#d5f642}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;color:var(--text);font:15px/1.5 Arial,Tahoma,sans-serif;background-color:var(--base);background-image:linear-gradient(#171e2b80 1px,transparent 1px),linear-gradient(90deg,#171e2b80 1px,transparent 1px);background-size:22px 22px}button,a{color:inherit}button{font:inherit;cursor:pointer}a{text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.wrap{max-width:1260px;width:calc(100% - 36px);margin:auto}.top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 15px;margin-top:12px}.panel,.top,.side{background:var(--card);border:1px solid var(--line);border-radius:16px}.brand,.actions,.sectionTitle,.widget,.label{display:flex;align-items:center;gap:10px}.brand strong{white-space:nowrap}.logo{background:var(--lime);color:#182007;border-radius:8px;font-size:20px;font-weight:bold;width:32px;text-align:center}.tag{padding:4px 8px;border-radius:5px;background:#1a2233;color:#c4d2e8;font-size:12px}.actions{flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);border-radius:7px;background:#161d2c;padding:6px 10px;font-size:13px}.primary,.selected{background:#edf3fa;color:#0c1320}.layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}.side{position:sticky;top:75px;padding:12px;background:#101521}.side a{display:block;padding:7px 8px;border-radius:8px}.side a:hover{background:#1b2233;text-decoration:none}.side small,.overline{font-size:11px;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}.side small{display:block;margin:10px 8px 0}.side strong{font-size:13px}.track{height:4px;background:#272e40;border-radius:8px;margin:5px 0 0}.track i{display:block;height:100%;border-radius:8px}.badge{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;font-size:13px;color:white;flex:none}.range{flex:1;min-width:0}.sideGrade{font-size:12px;color:var(--muted)}.panel{padding:23px 26px;margin:0 0 12px}.heroTop,.split,.sect-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.hero h1{font-size:clamp(24px,3vw,39px);line-height:1.2;margin:5px 0}.muted{color:var(--muted)}.hero a{font:13px monospace;color:#bbc8de;overflow-wrap:anywhere}.ring{--size:122px;width:var(--size);height:var(--size);flex:none;border-radius:50%;background:conic-gradient(var(--tone) calc(var(--score)*1%),#222b3d 0);padding:7px}.ring div{height:100%;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}.ring b{font-size:38px;line-height:1}.ring span{font-size:13px;color:var(--muted)}.ring.mini{--size:62px;padding:4px}.mini b{font-size:19px}.mini span{font-size:11px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:8px;margin:18px 0 12px}.metrics div{padding:9px 13px;border-inline-end:1px solid var(--line)}.metrics div:last-child{border:0}.metrics span{display:block;font-size:12px;color:var(--muted)}.metrics b{font-family:monospace;font-size:17px}.tech,.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}h2{font-size:19px;margin:0}p{margin:0}.row,.check{border-bottom:1px solid var(--line)}.row:last-child,.check:last-child{border-bottom:0}.row{display:flex;align-items:center;gap:10px;padding:10px 0}.row small{min-width:19px;color:var(--muted)}.row a{flex:1}.row p,.check p,.share-note{font-size:13px;color:var(--muted)}.state{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}.p{background:#12352f;color:#70e1c0}.w{background:#3a2b19;color:#ffcb70}.f{background:#3b2432;color:#ff9eaa}.i{background:#252f42;color:#b1c6e3}.priority{font-size:11px;border-radius:5px;padding:3px 6px;white-space:nowrap}.shares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.share,.asset{border:1px solid var(--line);border-radius:10px;overflow:hidden}.share header{display:flex;align-items:center;gap:7px;padding:9px 12px}.share header small{margin-left:auto;color:var(--muted)}.embed{background:#0d121d;padding:13px}.mock{border-radius:10px;background:#242a30;padding:12px;font-size:13px;color:#e6edf2}.mock.good{background:#192637}.mock.wa{background:#0b5b4b;width:min(100%,290px);margin-left:auto}.mock.tg{background:#dceeca;color:#18291c}.mock.im{border-radius:30px;text-align:center}.mock strong,.mock small{display:block}.mock p{margin:6px 0}.mock img,.asset img{width:100%;display:block;border-radius:7px;margin-top:8px;aspect-ratio:1.75;object-fit:cover}.share-note{padding:8px 12px}.assets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.asset{background:#101622;padding:10px;font-size:13px}.asset small{display:block;color:var(--muted)}.subhead{margin:14px 0 5px}.check summary{cursor:pointer;list-style:none;padding:10px 0;display:flex;gap:11px;align-items:center}.check summary::-webkit-details-marker{display:none}.check summary::after{content:'⌄';color:var(--muted)}.check[open] summary::after{content:'⌃'}.check summary div{flex:1;min-width:0}.check .fix{background:#0e1420;margin:0 0 10px 30px;padding:9px 12px;border-left:2px solid var(--lime);border-radius:0 7px 7px 0}.fix small{color:var(--muted);display:block}.sect-head{padding-bottom:10px;border-bottom:1px solid var(--line)}.sect-head .label{margin-left:auto;justify-content:flex-end;flex-wrap:wrap}.sect-head .tag{font-size:11px}.check:target{outline:1px solid var(--lime)}.foot{text-align:center;padding:8px 0 26px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:6px}.side a{flex:1;min-width:135px}.side small{display:none}.hero .ring{--size:92px}.panel{padding:15px}.top .tag{display:none}}@media(max-width:575px){.wrap{width:calc(100% - 20px)}.shares{grid-template-columns:1fr}.assets,.metrics{grid-template-columns:repeat(2,1fr)}.panel .sect-head{flex-wrap:wrap}.sect-head .label{margin-left:0}.row small{display:none}.top{position:static}.actions{gap:4px}.btn{padding:5px 7px}.hero .ring{--size:76px}.ring b{font-size:27px}}
-@media print{@page{margin:10mm;size:A4}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap{width:100%}.layout{display:block}.top,.side,.tabs{display:none}.panel{padding:12px;margin-bottom:8px}.share,.asset,.check,.row{break-inside:avoid}.sect-head,h2{break-after:avoid}.hero .ring{--size:90px}}
+:root{color-scheme:dark;--base:#0b0f18;--card:#131927;--line:#232b3e;--text:#eef3fb;--muted:#a2b1c8;--green:#1daa84;--lime:#d5f642}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--text);font:15px/1.5 Arial,Tahoma,sans-serif;background-color:var(--base);background-image:linear-gradient(#171e2b80 1px,transparent 1px),linear-gradient(90deg,#171e2b80 1px,transparent 1px);background-size:22px 22px}
+button,a{color:inherit}
+button{font:inherit;cursor:pointer}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1260px;width:calc(100% - 36px);margin:auto}
+.top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 15px;margin-top:12px}
+.panel,.top,.side{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.brand,.actions,.sectionTitle,.widget,.label{display:flex;align-items:center;gap:10px}
+.brand strong{white-space:nowrap}
+.logo{background:var(--lime);color:#182007;border-radius:8px;font-size:20px;font-weight:bold;width:32px;text-align:center}
+.tag{padding:4px 8px;border-radius:5px;background:#1a2233;color:#c4d2e8;font-size:12px}
+.actions{flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--line);border-radius:7px;background:#161d2c;padding:6px 10px;font-size:13px}
+.primary,.selected{background:#edf3fa;color:#0c1320}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}
+.side{position:sticky;top:75px;padding:12px;background:#101521}
+.side a{display:block;padding:7px 8px;border-radius:8px}
+.side a:hover{background:#1b2233;text-decoration:none}
+.side small,.overline{font-size:11px;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.side small{display:block;margin:10px 8px 0}
+.side strong{font-size:13px}
+.track{height:4px;background:#272e40;border-radius:8px;margin:5px 0 0}
+.track i{display:block;height:100%;border-radius:8px}
+.badge{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;font-size:13px;color:white;flex:none}
+.range{flex:1;min-width:0}
+.sideGrade{font-size:12px;color:var(--muted)}
+.panel{padding:23px 26px;margin:0 0 12px}
+.heroTop,.split,.sect-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.hero h1{font-size:clamp(24px,3vw,39px);line-height:1.2;margin:5px 0}
+.muted{color:var(--muted)}
+.hero a{font:13px monospace;color:#bbc8de;overflow-wrap:anywhere}
+.ring{--size:122px;width:var(--size);height:var(--size);flex:none;border-radius:50%;background:conic-gradient(var(--tone) calc(var(--score)*1%),#222b3d 0);padding:7px}
+.ring div{height:100%;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}
+.ring b{font-size:38px;line-height:1}
+.ring span{font-size:13px;color:var(--muted)}
+.ring.mini{--size:62px;padding:4px}
+.mini b{font-size:19px}
+.mini span{font-size:11px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:8px;margin:18px 0 12px}
+.metrics div{padding:9px 13px;border-inline-end:1px solid var(--line)}
+.metrics div:last-child{border:0}
+.metrics span{display:block;font-size:12px;color:var(--muted)}
+.metrics b{font-family:monospace;font-size:17px}
+.tech,.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+h2{font-size:19px;margin:0}
+p{margin:0}
+.row,.check{border-bottom:1px solid var(--line)}
+.row:last-child,.check:last-child{border-bottom:0}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0}
+.row small{min-width:19px;color:var(--muted)}
+.row a{flex:1}
+.row p,.check p,.share-note{font-size:13px;color:var(--muted)}
+.state{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+.p{background:#12352f;color:#70e1c0}
+.w{background:#3a2b19;color:#ffcb70}
+.f{background:#3b2432;color:#ff9eaa}
+.i{background:#252f42;color:#b1c6e3}
+.priority{font-size:11px;border-radius:5px;padding:3px 6px;white-space:nowrap}
+  .shares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.share,.asset{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.share header{display:flex;align-items:center;gap:7px;padding:9px 12px}
+.share header small{margin-left:auto;color:var(--muted)}
+.embed{background:#0d121d;padding:13px}
+.mock{border-radius:10px;background:#242a30;padding:12px;font-size:13px;color:#e6edf2}
+.mock.good{background:#192637}
+.mock.wa{background:#0b5b4b;width:min(100%,290px);margin-left:auto}
+.mock.tg{background:#dceeca;color:#18291c}
+.mock.im{border-radius:30px;text-align:center}
+.mock strong,.mock small{display:block}
+.mock p{margin:6px 0}
+.mock img,.asset img{width:100%;display:block;border-radius:7px;margin-top:8px;aspect-ratio:1.75;object-fit:cover}
+.share-note{padding:8px 12px}
+.assets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.asset{background:#101622;padding:10px;font-size:13px}
+.asset small{display:block;color:var(--muted)}
+.subhead{margin:14px 0 5px}
+.check summary{cursor:pointer;list-style:none;padding:10px 0;display:flex;gap:11px;align-items:center}
+.check summary::-webkit-details-marker{display:none}
+.check summary::after{content:'⌄';color:var(--muted)}
+.check[open] summary::after{content:'⌃'}
+.check summary div{flex:1;min-width:0}
+.check .fix{background:#0e1420;margin:0 0 10px 30px;padding:9px 12px;border-left:2px solid var(--lime);border-radius:0 7px 7px 0}
+.fix small{color:var(--muted);display:block}
+.sect-head{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sect-head .label{margin-left:auto;justify-content:flex-end;flex-wrap:wrap}
+.sect-head .tag{font-size:11px}
+.check:target{outline:1px solid var(--lime)}
+.foot{text-align:center;padding:8px 0 26px;font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;display:flex;flex-wrap:wrap;gap:6px}
+  .side a{flex:1;min-width:135px}
+  .side small{display:none}
+  .hero .ring{--size:92px}
+  .panel{padding:15px}
+  .top .tag{display:none}
+}
+@media(max-width:575px){
+  .wrap{width:calc(100% - 20px)}
+  .shares{grid-template-columns:1fr}
+  .assets,.metrics{grid-template-columns:repeat(2,1fr)}
+  .panel .sect-head{flex-wrap:wrap}
+  .sect-head .label{margin-left:0}
+  .row small{display:none}
+  .top{position:static}
+  .actions{gap:4px}
+  .btn{padding:5px 7px}
+  .hero .ring{--size:76px}
+  .ring b{font-size:27px}
+}
+@media print{
+  @page{margin:10mm;size:A4}
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .wrap{width:100%}
+  .layout{display:block}
+  .top,.side,.tabs{display:none}
+  .panel{padding:12px;margin-bottom:8px}
+  .share,.asset,.check,.row{break-inside:avoid}
+  .sect-head,h2{break-after:avoid}
+  .hero .ring{--size:90px}
+}
 
 .evidence{margin:0 0 12px 30px;display:grid;gap:8px;overflow-wrap:anywhere}
 .evidence-grid{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:7px}
 .evidence-grid div,.evidence-code,.evidence-list,.evidence-serp,.evidence-scroll{background:#0e1420;border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin:0}
-.evidence-grid dt,.evidence-serp small{color:var(--muted);font-size:12px}.evidence-grid dd{margin:2px 0 0}
-.evidence-code{white-space:pre-wrap;overflow-wrap:anywhere}.evidence-list{padding-inline-start:28px}.evidence-link{text-decoration:underline;color:#9bd9ff}
-.evidence-serp strong{display:block;color:#9dc8ff}.evidence-scroll{overflow:auto;padding:0}.evidence-scroll table{border-collapse:collapse;width:100%;font-size:13px}
+.evidence-grid dt,.evidence-serp small{color:var(--muted);font-size:12px}
+.evidence-grid dd{margin:2px 0 0}
+.evidence-code{white-space:pre-wrap;overflow-wrap:anywhere}
+.evidence-list{padding-inline-start:28px}
+.evidence-link{text-decoration:underline;color:#9bd9ff}
+.evidence-serp strong{display:block;color:#9dc8ff}
+.evidence-scroll{overflow:auto;padding:0}
+.evidence-scroll table{border-collapse:collapse;width:100%;font-size:13px}
 .evidence-scroll td,.evidence-scroll th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start}
-@media print{.evidence-scroll{overflow:visible}.evidence-scroll thead{display:table-header-group}.evidence-scroll tr{break-inside:avoid}.check{break-inside:auto}.check summary{break-after:avoid}}
-[dir=rtl] .check .fix{margin:0 30px 10px 0;border-left:0;border-right:2px solid var(--lime);border-radius:7px 0 0 7px}[dir=rtl] .evidence{margin:0 30px 12px 0}[dir=rtl] .sect-head .label{margin-left:0;margin-inline-start:auto}[dir=rtl] .hero .muted{unicode-bidi:plaintext}.language-switch{white-space:nowrap}.top .actions{margin-inline-start:auto}
+@media print{
+  .evidence-scroll{overflow:visible}
+  .evidence-scroll thead{display:table-header-group}
+  .evidence-scroll tr{break-inside:avoid}
+  .check{break-inside:auto}
+  .check summary{break-after:avoid}
+}
+[dir=rtl] .check .fix{margin:0 30px 10px 0;border-left:0;border-right:2px solid var(--lime);border-radius:7px 0 0 7px}
+[dir=rtl] .evidence{margin:0 30px 12px 0}
+[dir=rtl] .sect-head .label{margin-left:0;margin-inline-start:auto}
+[dir=rtl] .hero .muted{unicode-bidi:plaintext}
+.language-switch{white-space:nowrap}
+.top .actions{margin-inline-start:auto}
 .live-metrics{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
 .report-data,.overview-description{margin-top:12px}
 .overview-description{color:var(--muted)}
@@ -27,8 +173,10 @@
 .mock .preview-small{max-width:125px;aspect-ratio:1;object-fit:cover}
 .mock .preview-image,.asset .asset-image{object-fit:contain;max-height:250px}
 .share .report-extra{margin:8px}
-@media print{.share,.asset{break-inside:avoid}.report-extra{break-inside:auto}}
-
+@media print{
+  .share,.asset{break-inside:avoid}
+  .report-extra{break-inside:auto}
+}
 .ring b{direction:ltr}
 .evidence-scroll .compact-cell{min-width:4.15em;white-space:nowrap;overflow-wrap:normal}
 .evidence-scroll .url-cell{overflow-wrap:anywhere;word-break:normal}
@@ -37,14 +185,17 @@
   .check:target{outline:none}
   .shares,.assets{display:block}
   .share,.asset{display:block;margin:0 0 7px;break-inside:avoid}
-  .share .embed{padding:7px}.share .mock{padding:8px}
+  .share .embed{padding:7px}
+  .share .mock{padding:8px}
   .mock .preview-image,.mock .preview-small,.asset .asset-image{max-height:85px;width:auto;max-width:100%;aspect-ratio:auto}
   .asset .evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .subhead{break-after:avoid}
   .evidence-scroll tr{break-inside:avoid}
   .evidence-scroll th,.evidence-scroll td{padding:5px 7px}
 }
-</style><style>
+</style>
+
+  <style>
 @media print {
   @page { size: A4 portrait; margin: 10mm; }
   html, body { width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
@@ -63,159 +214,374 @@
   img { max-inline-size: 100%; }
 }
 
-  #live-ux {
-    --ux-ink: #172f40;
-    --ux-muted: #526673;
-    --ux-line: #dce5eb;
-    --ux-surface: #f5f8fa;
-    color: var(--ux-ink);
-  }
+#live-ux { overflow-wrap: anywhere; }
+.ux-intro { display: flex; align-items: flex-start; gap: 12px; }
+.ux-intro p { margin-block-start: 4px; }
+.ux-icon {
+  width: 38px; height: 38px; flex: none;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--base); color: var(--lime);
+}
+.ux-icon svg { width: 20px; height: 20px; }
+.ux-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 18px; }
+.ux-control {
+  display: inline-flex; gap: 8px; align-items: center;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--base); color: var(--muted);
+  transition: border-color .2s, color .2s;
+}
+.ux-control:hover { border-color: var(--muted); color: var(--text); }
+.ux-control[aria-pressed="true"] { border-color: var(--lime); color: var(--lime); }
+.ux-count { border-radius: 6px; padding-inline: 5px; background: var(--card); font-variant-numeric: tabular-nums; }
+.ux-device h3 { margin: 0; font-size: 17px; }
+.ux-device h4 { margin: 16px 0 7px; }
+.ux-summary { display: flex; gap: 6px; flex-wrap: wrap; margin-block: 8px; }
+.ux-pill { border-radius: 6px; padding: 2px 7px; font-size: 12px; }
+.ux-list { display: grid; gap: 7px; }
+.ux-card { border: 1px solid var(--line); border-radius: 10px; background: var(--base); }
+.ux-card summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 11px 12px; cursor: pointer; list-style: none;
+}
+.ux-card summary::-webkit-details-marker { display: none; }
+.ux-card summary::after { content: '+'; margin-inline-start: auto; color: var(--lime); }
+.ux-card[open] summary::after { content: '−'; }
+.ux-card[open] > summary { border-bottom: 1px solid var(--line); }
+.ux-card dl {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px; padding: 12px; margin: 0;
+}
+.ux-card dt { color: var(--muted); font-size: 12px; }
+.ux-card dd { margin: 2px 0 0; text-align: start; }
+.ux-action { grid-column: 1 / -1; border-inline-start: 2px solid var(--green); padding-inline-start: 9px; }
+.ux-coverage { margin-block: 12px 0; color: var(--muted); font-size: 13px; }
+.ux-coverage ul { margin-block: 4px 0; }
 
-  #live-ux > h2 {
-    margin: 0 0 6px;
-  }
-
-  #live-ux > .muted {
-    margin: 0;
-  }
-
-  #live-ux > div {
-    padding: clamp(14px, 3vw, 24px);
-    border: 1px solid var(--ux-line);
-    border-radius: 14px;
-    background: var(--ux-surface);
-  }
-
-  #live-ux h3 {
-    margin: 0;
-    font-size: 1.25rem;
-  }
-
-  #live-ux h3 + .muted {
-    margin: 6px 0 0;
-    font-size: .875rem;
-  }
-
-  #live-ux h4 {
-    margin: 20px 0 8px;
-    font-size: .95rem;
-  }
-
-  #live-ux article {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 18px;
-    padding: 14px !important;
-    background: #fff;
-    text-align: start;
-    overflow-wrap: anywhere;
-  }
-
-  #live-ux article > strong {
-    grid-column: 1 / -1;
-    color: #15546c;
-    font-size: 1rem;
-    text-align: start;
-  }
-
-  #live-ux article > p {
-    margin: 0;
-    line-height: 1.55;
-  }
-
-  #live-ux article > p > strong {
-    display: block;
-    margin-bottom: 2px;
-    color: var(--ux-muted);
-    font-size: .8rem;
-  }
-
-  #live-ux .muted {
-    color: var(--ux-muted);
-  }
-
-  @media screen and (max-width: 640px) {
-    #live-ux article {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media print {
-    #live-ux > div {
-      padding: 12px;
-      background: #fff;
-    }
-
-    #live-ux h3,
-    #live-ux h4 {
-      break-after: avoid;
-    }
-
-    #live-ux article {
-      break-inside: avoid;
-    }
-  }
-
-  
+@media screen {
+  .ux-device[data-active="false"] { display: none; }
+  .ux-device[data-active="true"] { animation: ux-appear .22s ease-out; }
+}
+@keyframes ux-appear {
+  from { opacity: .55; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-device, .ux-control { animation: none !important; transition: none; }
+}
+@media screen and (max-width: 600px) {
+  .ux-card dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .ux-controls, .ux-card summary::after { display: none; }
+  .ux-device + .ux-device { margin-block-start: 16px; }
+  .ux-device h3, .ux-device h4, .ux-card summary { break-after: avoid; }
+  .ux-list { display: block; }
+  .ux-card { break-inside: avoid; margin-block-end: 6px; }
+}
 </style>
 
 </head>
-<body><header class="wrap top"><a class="brand" href="#overall"><span class="logo" aria-hidden="true">✓</span><strong id="report-brand">تقرير فحص الموقع</strong><span class="tag">www.imtilak.ae/ar</span></a><div class="actions"><button class="btn" id="copy">Copy link</button><button class="btn primary" id="print">Save PDF</button></div></header>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#overall">
+    <span class="logo" aria-hidden="true">✓</span>
+    <strong id="report-brand">تقرير فحص الموقع</strong>
+    <span class="tag">www.imtilak.ae/ar</span>
+  </a>
+  <div class="actions">
+    <button class="btn" id="copy">Copy link</button>
+    <button class="btn primary" id="print">Save PDF</button>
+  </div>
+</header>
+
 <div class="wrap layout">
-<nav class="side" aria-label="Report navigation"><a href="#overall"><strong>◉ &nbsp; Overall</strong><div class="muted">84 / 100 · B+</div></a><small>Categories</small><div id="nav"></div><small>Sharing</small><a href="#sharing"><strong>Share previews</strong></a></nav>
-<main>
-<section class="panel hero" id="overall"><div class="heroTop"><div><p class="overline">SEO report · 4 Dec 2026, 21:29</p><h1 lang="ar">امتلاك جلوبال - الإمارات</h1><a href="https://www.imtilak.ae/ar">https://www.imtilak.ae/ar</a><p style="margin-top:12px">17 things to improve. Start with the 3 high-priority issues below.</p></div><div class="ring" style="--score:84;--tone:#1daa84"><div><b>B+</b><span>84</span></div></div></div>
-<div class="metrics"><div><span>Server response</span><b>2.0 s</b></div><div><span>Download time</span><b>2.3 s</b></div><div><span>Page size</span><b>1.8 MB</b></div><div><span>Requests</span><b>126</b></div><div><span>Words</span><b>1,625</b></div></div>
-<div class="tech"><span class="overline">Built with</span><span class="tag">Vue.js</span><span class="tag">Google Tag Manager</span><span class="tag">Cloudflare Web Analytics</span><span class="tag">reCAPTCHA</span><span class="tag">Cloudflare</span></div></section>
-<section class="panel"><div class="split"><h2>Fix these first</h2><small class="muted">Top 10 of 17</small></div><div id="priorities"></div></section>
-<section class="panel" id="sharing"><div class="split"><h2>How your link looks when shared</h2><small class="muted">9 platforms</small></div><div class="tabs" id="shareTabs" style="margin-top:12px"></div><div class="shares" id="shares"></div>
-<h3 class="subhead">Share image and icons</h3><div class="assets" id="assets"></div><div class="tech"><span class="tag">Theme color #770035</span><span class="tag">Manifest · Imtilak Real Estate</span><span class="tag">Manifest icons · 512×512</span></div></section>
-<div class="tabs" id="checkTabs" style="margin:15px 0"></div><div id="sections"></div>
-<footer class="foot">تقرير فحص الموقع · تقرير تجريبي</footer></main></div>
+  <nav class="side" aria-label="Report navigation">
+    <a href="#overall">
+      <strong>◉ &nbsp; Overall</strong>
+      <div class="muted">84 / 100 · B+</div>
+    </a>
+    <small>Categories</small>
+    <div id="nav"></div>
+    <small>Sharing</small>
+    <a href="#sharing"><strong>Share previews</strong></a>
+  </nav>
+
+  <main>
+    <section class="panel hero" id="overall">
+      <div class="heroTop">
+        <div>
+          <p class="overline">SEO report · 4 Dec 2026, 21:29</p>
+          <h1 lang="ar">امتلاك جلوبال - الإمارات</h1>
+          <a href="https://www.imtilak.ae/ar">https://www.imtilak.ae/ar</a>
+          <p style="margin-top:12px">17 things to improve. Start with the 3 high-priority issues below.</p>
+        </div>
+        <div class="ring" style="--score:84;--tone:#1daa84">
+          <div><b>B+</b><span>84</span></div>
+        </div>
+      </div>
+      <div class="metrics">
+        <div><span>Server response</span><b>2.0 s</b></div>
+        <div><span>Download time</span><b>2.3 s</b></div>
+        <div><span>Page size</span><b>1.8 MB</b></div>
+        <div><span>Requests</span><b>126</b></div>
+        <div><span>Words</span><b>1,625</b></div>
+      </div>
+      <div class="tech">
+        <span class="overline">Built with</span>
+        <span class="tag">Vue.js</span>
+        <span class="tag">Google Tag Manager</span>
+        <span class="tag">Cloudflare Web Analytics</span>
+        <span class="tag">reCAPTCHA</span>
+        <span class="tag">Cloudflare</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="split">
+        <h2>Fix these first</h2>
+        <small class="muted">Top 10 of 17</small>
+      </div>
+      <div id="priorities"></div>
+    </section>
+
+    <section class="panel" id="sharing">
+      <div class="split">
+        <h2>How your link looks when shared</h2>
+        <small class="muted">9 platforms</small>
+      </div>
+      <div class="tabs" id="shareTabs" style="margin-top:12px"></div>
+      <div class="shares" id="shares"></div>
+      <h3 class="subhead">Share image and icons</h3>
+      <div class="assets" id="assets"></div>
+      <div class="tech">
+        <span class="tag">Theme color #770035</span>
+        <span class="tag">Manifest · Imtilak Real Estate</span>
+        <span class="tag">Manifest icons · 512×512</span>
+      </div>
+    </section>
+
+    <div class="tabs" id="checkTabs" style="margin:15px 0"></div>
+    <div id="sections"></div>
+    <footer class="foot">تقرير فحص الموقع · تقرير تجريبي</footer>
+  </main>
+</div>
+
 <script>
-(() => {
+  (() => {
 const reportId = new URLSearchParams(location.search).get('report');
 if (reportId !== null) {
   showLiveReport(reportId);
   return;
 }
 async function showLiveReport(id) {
-
   const currentUrl = new URL(location.href);
   const ar = currentUrl.searchParams.get('lang') !== 'en';
-  const t = (arabic,english) => ar ? arabic : english;
-  const titleNames = {"title":"عنوان الصفحة","meta-description":"وصف الميتا","serp-preview":"معاينة نتيجة البحث","h1":"العنوان الرئيسي","headings":"تسلسل العناوين","content-length":"حجم المحتوى","keywords":"اتساق الكلمات المفتاحية","image-alt":"النص البديل للصور","canonical":"الرابط الأساسي","indexable":"قابلية الفهرسة","robots-txt":"ملف robots.txt","sitemap":"خريطة الموقع","structured-data":"البيانات المنظمة","lang":"لغة الصفحة","hreflang":"وسوم اللغات","analytics":"أدوات التحليل","friendly-url":"وضوح الرابط","doctype":"ترميز الصفحة","local":"إشارات السيو المحلي","broken-links":"الروابط المعطّلة","link-count":"روابط الصفحة","anchor-text":"نصوص الروابط","internal-nofollow":"وسم nofollow","viewport":"العرض على الهاتف","labels":"تسميات الحقول والأزرار","favicon":"أيقونة الموقع","apple-touch-icon":"أيقونة أجهزة Apple","web-manifest":"ملف تطبيق الويب","theme-color":"لون الواجهة","font-size":"حجم الخط","iframes":"الإطارات المضمّنة","plugins":"الإضافات القديمة","email-privacy":"عناوين البريد","deprecated-html":"وسوم HTML القديمة","inline-styles":"الأنماط المضمّنة","web-vitals":"مؤشرات الويب الأساسية","response-time":"وقت استجابة الخادم","load-time":"وقت التنزيل","page-size":"حجم الصفحة","requests":"عدد الطلبات","compression":"الضغط","http2":"بروتوكول الاتصال","images":"تحسين الصور","caching":"التخزين في المتصفح","minification":"تصغير الملفات","render-blocking":"ملفات تعيق العرض","redirects":"التحويلات","image-dimensions":"أبعاد الصور","lazy-loading":"التحميل الكسول","dom-size":"حجم DOM","open-graph":"وسوم المشاركة","og-image":"صورة المشاركة","twitter-card":"بطاقة X","social-profiles":"الحسابات الاجتماعية","ad-pixels":"أكواد الإعلانات","https":"اتصال HTTPS","https-redirect":"التحويل إلى HTTPS","ssl-certificate":"شهادة SSL","mixed-content":"المحتوى المختلط","hsts":"سياسة HSTS","security-headers":"ترويسات الأمان","email-auth":"مصادقة البريد","cookies":"أمان ملفات الارتباط","server-signature":"إصدار الخادم","server":"مزوّد الخادم","ai-crawlers":"وصول الزواحف","content-in-html":"المحتوى دون JavaScript","entity-schema":"هوية الناشر","snippets":"التحكم بالمقتطفات","semantic-html":"الوسوم الدلالية","llms-txt":"ملف llms.txt","freshness":"التواريخ"};
-  const exact = {"The title is short: 24 characters.":"العنوان قصير، 24 حرفاً.","The meta description is 175 characters, so it will be cut off.":"الوصف 175 حرفاً وقد يظهر مقتطعاً.","How the page could appear in Google search results.":"يوضح الفحص كيف يمكن أن تبدو الصفحة في نتائج Google.","The page has one H1 heading.":"الصفحة تتضمن عنوان H1 واحداً.","The page has 1,625 words of readable text.":"تتضمن الصفحة 1,625 كلمة قابلة للقراءة.","Only one of the most-used keywords appears in the title or meta description.":"تظهر كلمة واحدة من الأكثر تكراراً في العنوان أو الوصف.","All 222 images have alt attributes.":"الصور الـ222 تحمل خاصية alt.","The page has a canonical tag pointing to itself.":"الرابط الأساسي يشير إلى الصفحة نفسها.","Nothing on the page stops search engines from indexing it.":"لم يكتشف الفحص توجيهاً يمنع فهرسة الصفحة.","The site has a robots.txt and it allows this page to be crawled.":"الملف يسمح بالزحف إلى الصفحة.","Found a sitemap index with 5 sitemaps, via robots.txt.":"عُثر على فهرس يتضمن 5 خرائط عبر robots.txt.","The page declares its language as \"ar\".":"الصفحة تعلن العربية لغةً لها.","The page lists 7 language versions.":"تسرد الصفحة 7 نسخ لغوية.","The page uses Google Tag Manager, Cloudflare Web Analytics.":"رُصد Google Tag Manager وCloudflare Web Analytics.","The URL is short and readable.":"الرابط قصير وقابل للقراءة.","The page declares an HTML5 doctype and its encoding.":"تعلن الصفحة نوع HTML5 والترميز.","Only matters for businesses with a physical location or service area.":"هذا الفحص يخص الأنشطة ذات الموقع الفعلي أو منطقة الخدمة.","The page has 163 internal links and 3 external links.":"163 رابطاً داخلياً و3 روابط خارجية.","Links have descriptive text.":"الروابط تستخدم نصوصاً وصفية.","No internal links are marked nofollow.":"الروابط الداخلية خالية من وسم nofollow.","The page is set up for mobile screens.":"الصفحة مهيّأة لشاشات الهاتف.","The site has a favicon up to 52×52.":"تتوفر أيقونة حتى 52×52.","The site has a 180×180 apple-touch-icon.":"تتوفر أيقونة 180×180.","The manifest is missing a 192×192 icon.":"الملف يفتقد أيقونة 192×192.","The theme color is #770035.":"اللون المعلن هو #770035.","No text is set smaller than 12px inline.":"لم تُرصد أحجام خط مضمّنة أصغر من 12px.","The page doesn't use iframes.":"لا تستخدم الصفحة إطارات مضمّنة.","The page doesn't rely on Flash or Java.":"لا تعتمد الصفحة على Flash أو Java.","No email addresses are exposed in plain text.":"لم تظهر عناوين بريد كنص عادي.","The page doesn't use deprecated HTML tags.":"لا تستخدم الصفحة وسوماً مهجورة.","82 elements use inline styles.":"82 عنصراً تستخدم أنماطاً مضمّنة.","Turn on PageSpeed Insights in Settings to measure Core Web Vitals in a real browser.":"الفحص يطلب تفعيل PageSpeed Insights لقياس المؤشرات.","The page weighs 1.8 MB.":"حجم الصفحة 1.8 ميغابايت.","The page makes 126 requests for its HTML, scripts, styles and images.":"أرسلت الصفحة 126 طلباً لتحميل مواردها.","The page is compressed with br.":"تستخدم الصفحة ضغط Brotli.","The server supports HTTP/2 and HTTP/3.":"الخادم يدعم HTTP/2 وHTTP/3.","64 images totalling 457 KB, none oversized.":"شمل الفحص 64 صورة بحجم 457 كيلوبايت، ولم يرصد صوراً كبيرة زائدة عن الحاجة.","99% of files are cached for a week or more.":"99% من الملفات تُخزّن مؤقتاً لأسبوع أو أكثر.","Scripts and stylesheets look minified.":"ملفات CSS وJavaScript تبدو مصغّرة.","The page loads without redirects.":"تُحمّل الصفحة من دون تحويلات.","13 images have no width and height.":"13 صورة بلا عرض وارتفاع محددين.","176 images load only when scrolled into view.":"176 صورة تُحمّل عند الاقتراب منها بالتمرير.","The page has 1,875 elements.":"الصفحة تتضمن 1,875 عنصراً.","Title, description and image are set; og:site_name is missing.":"العنوان والوصف والصورة محددة، ووسم og:site_name مفقود.","The share image doesn't load (HTTP 404).":"صورة المشاركة تُرجع حالة HTTP 404.","The page uses a \"summary_large_image\" card on X.":"تستخدم الصفحة بطاقة بصورة كبيرة.","The page links to 5 social profiles.":"الصفحة تربط بـ5 حسابات اجتماعية.","No advertising pixels found. Add one if you run social or search ads and want to measure them.":"لم يرصد الفحص أكواد تتبّع إعلانية.","The page is served over HTTPS.":"تُعرض الصفحة عبر HTTPS.","Visitors who type http:// are sent to the secure version.":"تتحول زيارة HTTP إلى النسخة الآمنة.","The certificate is valid for another 40 days.":"وقت الفحص، بقي 40 يوماً على صلاحية الشهادة.","Everything on the page loads over HTTPS.":"موارد الصفحة تُحمّل عبر HTTPS.","Browsers are told to always use HTTPS.":"الخادم يطلب من المتصفحات استخدام HTTPS.","The site sends 4 of 5 recommended security headers.":"الخادم يرسل 4 من 5 ترويسات موصى بها.","The domain is missing a DMARC record.":"النطاق يفتقد سجل DMARC.","Headers don't reveal software versions.":"الترويسات لا تكشف إصدار البرنامج.","Served by Cloudflare.":"الصفحة تُخدم عبر Cloudflare.","AI search and training crawlers can all read the page.":"بحسب الفحص، زواحف الذكاء الاصطناعي يمكنها قراءة الصفحة.","The HTML already contains the content (1,625 words), so any crawler can read it.":"HTML يحتوي على 1,625 كلمة.","The page identifies its publisher (Corporation) with sameAs links.":"الصفحة تعرّف الناشر وتستخدم روابط sameAs.","Search engines and AI answers may quote the page.":"تسمح الصفحة باقتباس مقتطفات منها.","The page only uses <main>.":"رُصد استخدام main فقط.","The site publishes an llms.txt for AI tools.":"ينشر الموقع ملف llms.txt.","The page carries dates: Modified date, Published date.":"الصفحة تحمل تاريخ النشر وتاريخ التعديل."};
-  const recommendations = {"Lengthen it to 50–60 characters. Short titles waste space in search results and give fewer reasons to click.":"راجع العنوان ووضّح موضوع الصفحة ضمنه.","Trim it to 160 characters or fewer, with the key message first.":"اختصر الوصف وضع الرسالة الأساسية في بدايته.","Nest headings in order so the outline makes sense to screen readers and crawlers.":"رتّب العناوين الفرعية حسب تسلسلها.","Decide which phrase this page should rank for, then use it in the title, meta description, H1 and body text.":"حدّد العبارة المستهدفة واستخدمها حيث تناسب سياق الصفحة.","Fix the JSON syntax and check the markup with Google's Rich Results Test.":"أصلح صياغة JSON وافحصها بأداة النتائج المنسّقة.","Give every field a <label> and every icon button an aria-label, so screen readers can announce them.":"أضف تسمية للحقل، وتحقق من أسماء أزرار الأيقونات.","Give the manifest a name and short_name, and icons at 192×192 and 512×512 so Android can install the site with a sharp icon.":"أضف الأيقونات المطلوبة وتحقق من حقول الاسم.","Move styling into stylesheets. Inline styles bloat the HTML and are harder to keep consistent.":"انقل الأنماط القابلة لإعادة الاستخدام إلى ملفات CSS.","Aim for under 600 ms. Cache rendered pages, use a CDN, and look for slow database queries or plugins.":"راجع عمليات الخادم البطيئة، واستخدم التخزين المؤقت وCDN حسب الحاجة.","Combine files, lazy-load images below the fold and drop third-party scripts you can live without.":"أجّل صور أسفل الصفحة وراجع ضرورة ملفات الجهات الخارجية.","Add defer or async to scripts in the <head>, inline the CSS needed for the first screen, and load the rest later.":"ميّز CSS الضروري للعرض الأول عن الباقي وأجّل تحميل غير الضروري.","Set width and height on images so the browser reserves space and the layout doesn't jump (Cumulative Layout Shift).":"حدّد أبعاد الصور لتقليل تغيّر التخطيط أثناء التحميل.","Large pages use more memory and render slower. Paginate long lists and remove hidden markup you don't use.":"قلّل العناصر المخفية وقسّم القوائم الطويلة عند الحاجة.","Point og:image at a public JPEG or PNG that loads without a login.":"اجعل og:image يشير إلى صورة JPEG أو PNG عامة وتعمل دون تسجيل دخول.","Publish SPF and DMARC DNS records so nobody can send email pretending to be your domain, and so your own email lands in inboxes.":"راجع إعدادات SPF وDMARC مع مزوّد البريد.","Mark cookies Secure (sent over HTTPS only) and HttpOnly (hidden from scripts) unless JavaScript needs to read them.":"راجع خصائص الملف وفق استخدامه.","Wrap the main content in <main> (or <article>) and use <header>, <nav> and <footer>, so machines can tell content from chrome.":"استخدم عناصر مثل header وnav وfooter حسب بنية الصفحة."};
-  const categoryNames = {onpage:'السيو داخل الصفحة',performance:'الأداء',usability:'سهولة الاستخدام',security:'الأمان',links:'الروابط',social:'المشاركة الاجتماعية',ai:'البحث بالذكاء الاصطناعي',other:'فحوصات أخرى'};
-  const categoryName = group => (ar && Object.hasOwn(categoryNames,group.id) ? categoryNames[group.id] : group.name ?? group.id);
-  const checkTitle = check => (ar && Object.hasOwn(titleNames,check.id) ? titleNames[check.id] : check.title);
-  const patterns = [
-    [/^([\d,]+) broken links out of ([\d,]+) links checked\.?$/i,'تم العثور على $1 رابط معطوب من أصل $2 رابط تم فحصه.'],
-    [/^The meta description is ([\d,]+) characters, a good length\.$/,'طول وصف الميتا $1 حرفاً، وهو طول مناسب بحسب الفحص.'],
-    [/^The page uses ([\d,]+) headings in a clear order\.$/,'تستخدم الصفحة $1 عنواناً بترتيب واضح.'],
-    [/^([\d,]+) of ([\d,]+) images have no alt attribute\.$/i,'عدد الصور بلا خاصية alt هو $1 من أصل $2.'],
-    [/^The viewport stops people from zooming in\.$/,'إعدادات عرض الصفحة تمنع المستخدم من التكبير.'],
-    [/^([\d,]+) images or media files load over insecure HTTP\.$/i,'يتم تحميل $1 من الصور أو ملفات الوسائط عبر اتصال HTTP غير آمن.'],
-    [/^The share image is only ([\d×x]+), too small for most platforms\.$/,'أبعاد صورة المشاركة $1 فقط، وهي صغيرة لمعظم المنصات.'],
-    [/^The site sends ([\d,]+) of ([\d,]+) recommended security headers\.$/,'يرسل الموقع $1 من أصل $2 من ترويسات الأمان الموصى بها.'],
-    [/^The page is compressed with (.+)\.$/,'الصفحة مضغوطة باستخدام $1.'],
-    [/^([\d,]+)% of files are cached for a week or more\.$/i,'يُخزَّن $1% من الملفات مؤقتاً لمدة أسبوع أو أكثر.'],
-    [/^The page has ([\d,]+) elements\.$/,'تضم الصفحة $1 عنصر HTML.'],
-    [/^([\d,]+) elements use inline styles\.$/i,'يستخدم $1 من العناصر أنماط CSS مضمّنة.'],
-    [/^The page uses ([^.]+)\.$/,'تستخدم الصفحة $1.'],
-    [/^The page has no theme-color\.$/,'الصفحة لا تحدّد لون الواجهة.'],
-    [/^The site doesn't link a web app manifest\.$/,'الموقع لا يشير إلى ملف تعريف تطبيق ويب.'],
-    [/^The site does not send a Strict-Transport-Security header\.$/,'الموقع لا يرسل ترويسة Strict-Transport-Security.'],
-    [/^The page doesn't set cookies when it loads\.$/,'الصفحة لا تضبط ملفات ارتباط عند تحميلها.'],
-    [/^The page has ([\d,]+) links with no text or label\.$/,'تضم الصفحة $1 رابط بلا نص أو تسمية.'],
-    [/^Every main Open Graph tag is set\.$/,'وسوم Open Graph الأساسية موجودة.'],
-    [/^Served by (.+)\.$/,'يُخدَم الموقع بواسطة $1.'],
-    [/^Use a ([\d×x]+) image\.$/,'استخدم صورة بأبعاد $1.'],
-    [/^Fix or remove broken links\..*$/,'أصلح الروابط المعطوبة أو أزلها حتى لا يصل الزوار إلى صفحات لا تعمل.'],
-    [/^Add the missing headers at your server or CDN\..*$/,'أضف ترويسات الأمان الناقصة على الخادم أو شبكة CDN.'],
-    [/^Shrink images, cut unused scripts and serve files from a CDN\..*$/,'خفّض حجم الصور، وأزل ملفات JavaScript غير المستخدمة، وقدّم الملفات عبر CDN.'],
+  const t = (arabic, english) => ar ? arabic : english;
 
+  const titleNames = {
+    "title": "عنوان الصفحة",
+    "meta-description": "وصف الميتا",
+    "serp-preview": "معاينة نتيجة البحث",
+    "h1": "العنوان الرئيسي",
+    "headings": "تسلسل العناوين",
+    "content-length": "حجم المحتوى",
+    "keywords": "اتساق الكلمات المفتاحية",
+    "image-alt": "النص البديل للصور",
+    "canonical": "الرابط الأساسي",
+    "indexable": "قابلية الفهرسة",
+    "robots-txt": "ملف robots.txt",
+    "sitemap": "خريطة الموقع",
+    "structured-data": "البيانات المنظمة",
+    "lang": "لغة الصفحة",
+    "hreflang": "وسوم اللغات",
+    "analytics": "أدوات التحليل",
+    "friendly-url": "وضوح الرابط",
+    "doctype": "ترميز الصفحة",
+    "local": "إشارات السيو المحلي",
+    "broken-links": "الروابط المعطّلة",
+    "link-count": "روابط الصفحة",
+    "anchor-text": "نصوص الروابط",
+    "internal-nofollow": "وسم nofollow",
+    "viewport": "العرض على الهاتف",
+    "labels": "تسميات الحقول والأزرار",
+    "favicon": "أيقونة الموقع",
+    "apple-touch-icon": "أيقونة أجهزة Apple",
+    "web-manifest": "ملف تطبيق الويب",
+    "theme-color": "لون الواجهة",
+    "font-size": "حجم الخط",
+    "iframes": "الإطارات المضمّنة",
+    "plugins": "الإضافات القديمة",
+    "email-privacy": "عناوين البريد",
+    "deprecated-html": "وسوم HTML القديمة",
+    "inline-styles": "الأنماط المضمّنة",
+    "web-vitals": "مؤشرات الويب الأساسية",
+    "response-time": "وقت استجابة الخادم",
+    "load-time": "وقت التنزيل",
+    "page-size": "حجم الصفحة",
+    "requests": "عدد الطلبات",
+    "compression": "الضغط",
+    "http2": "بروتوكول الاتصال",
+    "images": "تحسين الصور",
+    "caching": "التخزين في المتصفح",
+    "minification": "تصغير الملفات",
+    "render-blocking": "ملفات تعيق العرض",
+    "redirects": "التحويلات",
+    "image-dimensions": "أبعاد الصور",
+    "lazy-loading": "التحميل الكسول",
+    "dom-size": "حجم DOM",
+    "open-graph": "وسوم المشاركة",
+    "og-image": "صورة المشاركة",
+    "twitter-card": "بطاقة X",
+    "social-profiles": "الحسابات الاجتماعية",
+    "ad-pixels": "أكواد الإعلانات",
+    "https": "اتصال HTTPS",
+    "https-redirect": "التحويل إلى HTTPS",
+    "ssl-certificate": "شهادة SSL",
+    "mixed-content": "المحتوى المختلط",
+    "hsts": "سياسة HSTS",
+    "security-headers": "ترويسات الأمان",
+    "email-auth": "مصادقة البريد",
+    "cookies": "أمان ملفات الارتباط",
+    "server-signature": "إصدار الخادم",
+    "server": "مزوّد الخادم",
+    "ai-crawlers": "وصول الزواحف",
+    "content-in-html": "المحتوى دون JavaScript",
+    "entity-schema": "هوية الناشر",
+    "snippets": "التحكم بالمقتطفات",
+    "semantic-html": "الوسوم الدلالية",
+    "llms-txt": "ملف llms.txt",
+    "freshness": "التواريخ"
+  };
+
+      const exact = {
+    "The title is short: 24 characters.": "العنوان قصير، 24 حرفاً.",
+    "The meta description is 175 characters, so it will be cut off.": "الوصف 175 حرفاً وقد يظهر مقتطعاً.",
+    "How the page could appear in Google search results.": "يوضح الفحص كيف يمكن أن تبدو الصفحة في نتائج Google.",
+    "The page has one H1 heading.": "الصفحة تتضمن عنوان H1 واحداً.",
+    "The page has 1,625 words of readable text.": "تتضمن الصفحة 1,625 كلمة قابلة للقراءة.",
+    "Only one of the most-used keywords appears in the title or meta description.": "تظهر كلمة واحدة من الأكثر تكراراً في العنوان أو الوصف.",
+    "All 222 images have alt attributes.": "الصور الـ222 تحمل خاصية alt.",
+    "The page has a canonical tag pointing to itself.": "الرابط الأساسي يشير إلى الصفحة نفسها.",
+    "Nothing on the page stops search engines from indexing it.": "لم يكتشف الفحص توجيهاً يمنع فهرسة الصفحة.",
+    "The site has a robots.txt and it allows this page to be crawled.": "الملف يسمح بالزحف إلى الصفحة.",
+    "Found a sitemap index with 5 sitemaps, via robots.txt.": "عُثر على فهرس يتضمن 5 خرائط عبر robots.txt.",
+    "The page declares its language as \"ar\".": "الصفحة تعلن العربية لغةً لها.",
+    "The page lists 7 language versions.": "تسرد الصفحة 7 نسخ لغوية.",
+    "The page uses Google Tag Manager, Cloudflare Web Analytics.": "رُصد Google Tag Manager وCloudflare Web Analytics.",
+    "The URL is short and readable.": "الرابط قصير وقابل للقراءة.",
+    "The page declares an HTML5 doctype and its encoding.": "تعلن الصفحة نوع HTML5 والترميز.",
+    "Only matters for businesses with a physical location or service area.": "هذا الفحص يخص الأنشطة ذات الموقع الفعلي أو منطقة الخدمة.",
+    "The page has 163 internal links and 3 external links.": "163 رابطاً داخلياً و3 روابط خارجية.",
+    "Links have descriptive text.": "الروابط تستخدم نصوصاً وصفية.",
+    "No internal links are marked nofollow.": "الروابط الداخلية خالية من وسم nofollow.",
+    "The page is set up for mobile screens.": "الصفحة مهيّأة لشاشات الهاتف.",
+    "The site has a favicon up to 52×52.": "تتوفر أيقونة حتى 52×52.",
+    "The site has a 180×180 apple-touch-icon.": "تتوفر أيقونة 180×180.",
+    "The manifest is missing a 192×192 icon.": "الملف يفتقد أيقونة 192×192.",
+    "The theme color is #770035.": "اللون المعلن هو #770035.",
+    "No text is set smaller than 12px inline.": "لم تُرصد أحجام خط مضمّنة أصغر من 12px.",
+    "The page doesn't use iframes.": "لا تستخدم الصفحة إطارات مضمّنة.",
+    "The page doesn't rely on Flash or Java.": "لا تعتمد الصفحة على Flash أو Java.",
+    "No email addresses are exposed in plain text.": "لم تظهر عناوين بريد كنص عادي.",
+    "The page doesn't use deprecated HTML tags.": "لا تستخدم الصفحة وسوماً مهجورة.",
+    "82 elements use inline styles.": "82 عنصراً تستخدم أنماطاً مضمّنة.",
+    "Turn on PageSpeed Insights in Settings to measure Core Web Vitals in a real browser.": "الفحص يطلب تفعيل PageSpeed Insights لقياس المؤشرات.",
+    "The page weighs 1.8 MB.": "حجم الصفحة 1.8 ميغابايت.",
+    "The page makes 126 requests for its HTML, scripts, styles and images.": "أرسلت الصفحة 126 طلباً لتحميل مواردها.",
+    "The page is compressed with br.": "تستخدم الصفحة ضغط Brotli.",
+    "The server supports HTTP/2 and HTTP/3.": "الخادم يدعم HTTP/2 وHTTP/3.",
+    "64 images totalling 457 KB, none oversized.": "شمل الفحص 64 صورة بحجم 457 كيلوبايت، ولم يرصد صوراً كبيرة زائدة عن الحاجة.",
+    "99% of files are cached for a week or more.": "99% من الملفات تُخزّن مؤقتاً لأسبوع أو أكثر.",
+    "Scripts and stylesheets look minified.": "ملفات CSS وJavaScript تبدو مصغّرة.",
+    "The page loads without redirects.": "تُحمّل الصفحة من دون تحويلات.",
+    "13 images have no width and height.": "13 صورة بلا عرض وارتفاع محددين.",
+    "176 images load only when scrolled into view.": "176 صورة تُحمّل عند الاقتراب منها بالتمرير.",
+    "The page has 1,875 elements.": "الصفحة تتضمن 1,875 عنصراً.",
+    "Title, description and image are set; og:site_name is missing.": "العنوان والوصف والصورة محددة، ووسم og:site_name مفقود.",
+    "The share image doesn't load (HTTP 404).": "صورة المشاركة تُرجع حالة HTTP 404.",
+    "The page uses a \"summary_large_image\" card on X.": "تستخدم الصفحة بطاقة بصورة كبيرة.",
+    "The page links to 5 social profiles.": "الصفحة تربط بـ5 حسابات اجتماعية.",
+    "No advertising pixels found. Add one if you run social or search ads and want to measure them.": "لم يرصد الفحص أكواد تتبّع إعلانية.",
+    "The page is served over HTTPS.": "تُعرض الصفحة عبر HTTPS.",
+    "Visitors who type http:// are sent to the secure version.": "تتحول زيارة HTTP إلى النسخة الآمنة.",
+    "The certificate is valid for another 40 days.": "وقت الفحص، بقي 40 يوماً على صلاحية الشهادة.",
+    "Everything on the page loads over HTTPS.": "موارد الصفحة تُحمّل عبر HTTPS.",
+    "Browsers are told to always use HTTPS.": "الخادم يطلب من المتصفحات استخدام HTTPS.",
+    "The site sends 4 of 5 recommended security headers.": "يرسل الموقع 4 من 5 ترويسات موصى بها.",
+    "The domain is missing a DMARC record.": "النطاق يفتقد سجل DMARC.",
+    "Headers don't reveal software versions.": "الترويسات لا تكشف إصدار البرنامج.",
+    "Served by Cloudflare.": "الصفحة تُخدم عبر Cloudflare.",
+    "AI search and training crawlers can all read the page.": "بحسب الفحص، زواحف الذكاء الاصطناعي يمكنها قراءة الصفحة.",
+    "The HTML already contains the content (1,625 words), so any crawler can read it.": "HTML يحتوي على 1,625 كلمة.",
+    "The page identifies its publisher (Corporation) with sameAs links.": "الصفحة تعرّف الناشر وتستخدم روابط sameAs.",
+    "Search engines and AI answers may quote the page.": "تسمح الصفحة باقتباس مقتطفات منها.",
+    "The page only uses <main>.": "رُصد استخدام main فقط.",
+    "The site publishes an llms.txt for AI tools.": "ينشر الموقع ملف llms.txt.",
+    "The page carries dates: Modified date, Published date.": "الصفحة تحمل تاريخ النشر وتاريخ التعديل."
+  };
+
+      const recommendations = {
+    "Lengthen it to 50–60 characters. Short titles waste space in search results and give fewer reasons to click.": "راجع العنوان ووضّح موضوع الصفحة ضمنه.",
+    "Trim it to 160 characters or fewer, with the key message first.": "اختصر الوصف وضع الرسالة الأساسية في بدايته.",
+    "Nest headings in order so the outline makes sense to screen readers and crawlers.": "رتّب العناوين الفرعية حسب تسلسلها.",
+    "Decide which phrase this page should rank for, then use it in the title, meta description, H1 and body text.": "حدّد العبارة المستهدفة واستخدمها حيث تناسب سياق الصفحة.",
+    "Fix the JSON syntax and check the markup with Google's Rich Results Test.": "أصلح صياغة JSON وافحصها بأداة النتائج المنسّقة.",
+    "Give every field a <label> and every icon button an aria-label, so screen readers can announce them.": "أضف تسمية للحقل، وتحقق من أسماء أزرار الأيقونات.",
+    "Give the manifest a name and short_name, and icons at 192×192 and 512×512 so Android can install the site with a sharp icon.": "أضف الأيقونات المطلوبة وتحقق من حقول الاسم.",
+    "Move styling into stylesheets. Inline styles bloat the HTML and are harder to keep consistent.": "انقل الأنماط القابلة لإعادة الاستخدام إلى ملفات CSS.",
+    "Aim for under 600 ms. Cache rendered pages, use a CDN, and look for slow database queries or plugins.": "راجع عمليات الخادم البطيئة، واستخدم التخزين المؤقت وCDN حسب الحاجة.",
+    "Combine files, lazy-load images below the fold and drop third-party scripts you can live without.": "أجّل صور أسفل الصفحة وراجع ضرورة ملفات الجهات الخارجية.",
+    "Add defer or async to scripts in the <head>, inline the CSS needed for the first screen, and load the rest later.": "ميّز CSS الضروري للعرض الأول عن الباقي وأجّل تحميل غير الضروري.",
+    "Set width and height on images so the browser reserves space and the layout doesn't jump (Cumulative Layout Shift).": "حدّد أبعاد الصور لتقليل تغيّر التخطيط أثناء التحميل.",
+    "Large pages use more memory and render slower. Paginate long lists and remove hidden markup you don't use.": "قلّل العناصر المخفية وقسّم القوائم الطويلة عند الحاجة.",
+    "Point og:image at a public JPEG or PNG that loads without a login.": "اجعل og:image يشير إلى صورة JPEG أو PNG عامة وتعمل دون تسجيل دخول.",
+    "Publish SPF and DMARC DNS records so nobody can send email pretending to be your domain, and so your own email lands in inboxes.": "راجع إعدادات SPF وDMARC مع مزوّد البريد.",
+    "Mark cookies Secure (sent over HTTPS only) and HttpOnly (hidden from scripts) unless JavaScript needs to read them.": "راجع خصائص الملف وفق استخدامه.",
+    "Wrap the main content in <main> (or <article>) and use <header>, <nav> and <footer>, so machines can tell page content from chrome.": "استخدم عناصر مثل header وnav وfooter حسب بنية الصفحة."
+  };
+
+  const categoryNames = {
+    onpage: 'السيو داخل الصفحة',
+    performance: 'الأداء',
+    usability: 'سهولة الاستخدام',
+    security: 'الأمان',
+    links: 'الروابط',
+    social: 'المشاركة الاجتماعية',
+    ai: 'البحث بالذكاء الاصطناعي',
+    other: 'فحوصات أخرى'
+  };
+
+  const categoryName = group =>
+    (ar && Object.hasOwn(categoryNames, group.id) ? categoryNames[group.id] : group.name ?? group.id);
+
+  const checkTitle = check =>
+    (ar && Object.hasOwn(titleNames, check.id) ? titleNames[check.id] : check.title);
+    const patterns = [
+    [/^([\d,]+) broken links out of ([\d,]+) links checked\.?$/i, 'تم العثور على $1 رابط معطوب من أصل $2 رابط تم فحصه.'],
+    [/^The meta description is ([\d,]+) characters, a good length\.$/, 'طول وصف الميتا $1 حرفاً، وهو طول مناسب بحسب الفحص.'],
+    [/^The page uses ([\d,]+) headings in a clear order\.$/, 'تستخدم الصفحة $1 عنواناً بترتيب واضح.'],
+    [/^([\d,]+) of ([\d,]+) images have no alt attribute\.$/i, 'عدد الصور بلا خاصية alt هو $1 من أصل $2.'],
+    [/^The viewport stops people from zooming in\.$/, 'إعدادات عرض الصفحة تمنع المستخدم من التكبير.'],
+    [/^([\d,]+) images or media files load over insecure HTTP\.$/i, 'يتم تحميل $1 من الصور أو ملفات الوسائط عبر اتصال HTTP غير آمن.'],
+    [/^The share image is only ([\d×x]+), too small for most platforms\.$/, 'أبعاد صورة المشاركة $1 فقط، وهي صغيرة لمعظم المنصات.'],
+    [/^The site sends ([\d,]+) of ([\d,]+) recommended security headers\.$/, 'يرسل الموقع $1 من أصل $2 من ترويسات الأمان الموصى بها.'],
+    [/^The page is compressed with (.+)\.$/, 'الصفحة مضغوطة باستخدام $1.'],
+    [/^([\d,]+)% of files are cached for a week or more\.$/i, 'يُخزَّن $1% من الملفات مؤقتاً لمدة أسبوع أو أكثر.'],
+    [/^The page has ([\d,]+) elements\.$/, 'تضم الصفحة $1 عنصر HTML.'],
+    [/^([\d,]+) elements use inline styles\.$/i, 'يستخدم $1 من العناصر أنماط CSS مضمّنة.'],
+    [/^The page uses ([^.]+)\.$/, 'تستخدم الصفحة $1.'],
+    [/^The page has no theme-color\.$/, 'الصفحة لا تحدّد لون الواجهة.'],
+    [/^The site doesn't link a web app manifest\.$/, 'الموقع لا يشير إلى ملف تعريف تطبيق ويب.'],
+    [/^The site does not send a Strict-Transport-Security header\.$/, 'الموقع لا يرسل ترويسة Strict-Transport-Security.'],
+    [/^The page doesn't set cookies when it loads\.$/, 'الصفحة لا تضبط ملفات ارتباط عند تحميلها.'],
+    [/^The page has ([\d,]+) links with no text or label\.$/, 'تضم الصفحة $1 رابط بلا نص أو تسمية.'],
+    [/^Every main Open Graph tag is set\.$/, 'وسوم Open Graph الأساسية موجودة.'],
+    [/^Served by (.+)\.$/, 'يُخدَم الموقع بواسطة $1.'],
+    [/^Use a ([\d×x]+) image\.$/, 'استخدم صورة بأبعاد $1.'],
+    [/^Fix or remove broken links\..*$/, 'أصلح الروابط المعطوبة أو أزلها حتى لا يصل الزوار إلى صفحات لا تعمل.'],
+    [/^Add the missing headers at your server or CDN\..*$/, 'أضف ترويسات الأمان الناقصة على الخادم أو شبكة CDN.'],
+    [/^Shrink images, cut unused scripts and serve files from a CDN\..*$/, 'خفّض حجم الصور، وأزل ملفات JavaScript غير المستخدمة، وقدّم الملفات عبر CDN.'],
     [/^The title is short: ([\d,]+) characters\.$/, 'عنوان الصفحة قصير، طوله $1 حرفاً.'],
     [/^The meta description is ([\d,]+) characters, so it will be cut off\.$/, 'طول وصف الميتا $1 حرفاً وقد يظهر مقتطعاً.'],
     [/^The server took ([\d.]+) s to start sending the page\.$/, 'بدأ الخادم بإرسال الصفحة بعد $1 ثانية.'],
@@ -231,29 +597,34 @@ async function showLiveReport(id) {
     [/^The certificate is valid for another ([\d,]+) days\.$/, 'تبقّى $1 يوماً على انتهاء صلاحية الشهادة وقت الفحص.'],
     [/^The page lists ([\d,]+) language versions\.$/, 'الصفحة تسرد $1 نسخ لغوية.']
   ];
-  function translate(text, isRecommendation=false) {
+
+  function translate(text, isRecommendation = false) {
     if (!ar || typeof text !== 'string') return text;
     const dict = isRecommendation ? recommendations : exact;
-    if (Object.hasOwn(dict,text)) return dict[text];
-    for (const [pattern,replacement] of patterns) if (pattern.test(text)) return text.replace(pattern,replacement);
+    if (Object.hasOwn(dict, text)) return dict[text];
+    for (const [pattern, replacement] of patterns) {
+      if (pattern.test(text)) return text.replace(pattern, replacement);
+    }
     return text;
   }
-  const brand = t('تقرير فحص الموقع','Website Audit');
+
+  const brand = t('تقرير فحص الموقع', 'Website Audit');
   document.querySelector('#report-brand').textContent = brand;
   document.documentElement.lang = ar ? 'ar' : 'en';
   document.documentElement.dir = ar ? 'rtl' : 'ltr';
   const lang = document.createElement('a');
   lang.className = 'btn language-switch';
-  lang.textContent = t('English','العربية');
-  lang.lang = t('en','ar');
-  currentUrl.searchParams.set('lang',ar?'en':'ar');
+  lang.textContent = t('English', 'العربية');
+  lang.lang = t('en', 'ar');
+  currentUrl.searchParams.set('lang', ar ? 'en' : 'ar');
   lang.href = currentUrl.href;
   document.querySelector('.top').append(lang);
+
   const main = document.querySelector('main');
   const nav = document.querySelector('.side');
   const header = document.querySelector('.actions');
-  document.querySelector('#print').textContent = t('حفظ PDF','Save PDF');
-  document.querySelector('#copy').textContent = t('نسخ الرابط','Copy link');
+  document.querySelector('#print').textContent = t('حفظ PDF', 'Save PDF');
+  document.querySelector('#copy').textContent = t('نسخ الرابط', 'Copy link');
   const hostTag = document.querySelector('.brand .tag');
   main.replaceChildren();
   nav.hidden = true;
@@ -261,22 +632,25 @@ async function showLiveReport(id) {
   hostTag.hidden = true;
   const notice = document.createElement('section');
   notice.className = 'panel';
-  notice.setAttribute('role','status');
+  notice.setAttribute('role', 'status');
   notice.textContent = 'جارٍ تحميل التقرير…';
   main.append(notice);
 
   const cleanText = value => {
     const text = String(value ?? '');
     if (/^https?:\/\/[^\s]+$/i.test(text)) return text;
-    return text.replace(/\bopen[ -]?seo\b/gi,t('أداة الفحص','the audit tool'));
+    return text.replace(/\bopen[ -]?seo\b/gi, t('أداة الفحص', 'the audit tool'));
   };
-  const esc = value => cleanText(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
-    .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-  function valueMarkup(value) {
-    const text = typeof value === 'object' && value !== null ? JSON.stringify(value) : String(value ?? '');
+  const esc = value => cleanText(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+    function valueMarkup(value) {
+    const text = typeof value === 'object' && value !== null
+      ? JSON.stringify(value)
+      : String(value ?? '');
+
     try {
       const url = new URL(text);
-      if (['http:','https:'].includes(url.protocol)) {
+      if (['http:', 'https:'].includes(url.protocol)) {
         let label = text;
         try { label = decodeURI(text); } catch {}
         return `<a class="evidence-link" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(label)}</a>`;
@@ -284,41 +658,65 @@ async function showLiveReport(id) {
     } catch {}
     return esc(text);
   }
+
   function evidenceMarkup(block) {
     const items = Array.isArray(block.items) ? block.items : [];
+
     switch (block.kind) {
       case 'code':
         return `<pre class="evidence-code" dir="auto">${valueMarkup(block.text)}</pre>`;
+
       case 'list':
-        return items.length ? `<ul class="evidence-list">${items.map(item=>`<li dir="auto">${valueMarkup(item)}</li>`).join('')}</ul>` : '';
+        return items.length
+          ? `<ul class="evidence-list">${items.map(item => `<li dir="auto">${valueMarkup(item)}</li>`).join('')}</ul>`
+          : '';
+
       case 'kv':
       case 'metrics':
-        return items.length ? `<dl class="evidence-grid">${items.map(item=>{
-          const [label,value] = Array.isArray(item) ? item : [item.label,item.value];
+        return items.length ? `<dl class="evidence-grid">${items.map(item => {
+          const [label, value] = Array.isArray(item) ? item : [item.label, item.value];
           return `<div><dt>${esc(label)}</dt><dd dir="auto">${valueMarkup(value)}</dd></div>`;
         }).join('')}</dl>` : '';
+
       case 'tags':
-        return items.length ? `<div class="tech">${items.map(item=>`<span class="tag">${valueMarkup(item.label ?? item)}</span>`).join('')}</div>` : '';
+        return items.length
+          ? `<div class="tech">${items.map(item => `<span class="tag">${valueMarkup(item.label ?? item)}</span>`).join('')}</div>`
+          : '';
+
       case 'serp':
         return `<div class="evidence-serp"><small>${valueMarkup(block.url)}</small><strong dir="auto">${esc(block.title)}</strong><p dir="auto">${esc(block.description)}</p></div>`;
+
       case 'table': {
         const columns = Array.isArray(block.columns) ? block.columns : [];
         const rows = Array.isArray(block.rows) ? block.rows : [];
-        const labels = {Link:'الرابط',Status:'الحالة',Type:'النوع'};
-        const columnClass = column => column === 'Link' ? 'url-cell' : ['Status','Type'].includes(column) ? 'compact-cell' : '';
+        const labels = { Link: 'الرابط', Status: 'الحالة', Type: 'النوع' };
+        const columnClass = column => column === 'Link'
+          ? 'url-cell'
+          : ['Status', 'Type'].includes(column) ? 'compact-cell' : '';
+
         const cellValue = (cell, column) => {
           if (ar && column === 'Type' && cell === 'Internal') return 'داخلي';
           if (ar && column === 'Type' && cell === 'External') return 'خارجي';
           return valueMarkup(cell);
         };
-        return `<div class="evidence-scroll" tabindex="0"><table><thead><tr>${columns.map(col=>`<th scope="col" class="${columnClass(col)}">${esc(ar && Object.hasOwn(labels,col) ? labels[col] : col)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((cell,index)=>`<td dir="auto" class="${columnClass(columns[index])}">${cellValue(cell,columns[index])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+        return `<div class="evidence-scroll" tabindex="0">
+          <table>
+            <thead><tr>${columns.map(col => `<th scope="col" class="${columnClass(col)}">${esc(ar && Object.hasOwn(labels, col) ? labels[col] : col)}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map(row => `<tr>${row.map((cell, index) => `<td dir="auto" class="${columnClass(columns[index])}">${cellValue(cell, columns[index])}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>`;
       }
+
       default:
-        return `<pre class="evidence-code">${esc(JSON.stringify(block,null,2))}</pre>`;
+        return `<pre class="evidence-code">${esc(JSON.stringify(block, null, 2))}</pre>`;
     }
   }
+
   function fieldsMarkup(data) {
-    return Object.entries(data).map(([key, value]) => `<div><dt>${esc(key)}</dt><dd dir="auto">${dataMarkup(value)}</dd></div>`).join('');
+    return Object.entries(data).map(([key, value]) =>
+      `<div><dt>${esc(key)}</dt><dd dir="auto">${dataMarkup(value)}</dd></div>`
+    ).join('');
   }
 
   function dataMarkup(value) {
@@ -326,8 +724,10 @@ async function showLiveReport(id) {
       if (!value.length) return '—';
       return `<ul class="data-list">${value.map(item => `<li>${dataMarkup(item)}</li>`).join('')}</ul>`;
     }
-    if (value && typeof value === 'object') return `<dl class="evidence-grid">${fieldsMarkup(value)}</dl>`;
-    if (typeof value === 'boolean') return value ? t('نعم','Yes') : t('لا','No');
+    if (value && typeof value === 'object') {
+      return `<dl class="evidence-grid">${fieldsMarkup(value)}</dl>`;
+    }
+    if (typeof value === 'boolean') return value ? t('نعم', 'Yes') : t('لا', 'No');
     return value == null ? '—' : valueMarkup(value);
   }
 
@@ -335,8 +735,12 @@ async function showLiveReport(id) {
     const rest = Object.fromEntries(Object.entries(data).filter(([key, value]) =>
       !handled.includes(key) && value != null
     ));
+
     if (Object.keys(rest).length === 0) return '';
-    return `<details class="report-extra"><summary>${t('تفاصيل إضافية','Additional details')}</summary><dl class="evidence-grid">${fieldsMarkup(rest)}</dl></details>`;
+    return `<details class="report-extra">
+      <summary>${t('تفاصيل إضافية', 'Additional details')}</summary>
+      <dl class="evidence-grid">${fieldsMarkup(rest)}</dl>
+    </details>`;
   }
 
   function mediaMarkup(value, className = '') {
@@ -348,174 +752,280 @@ async function showLiveReport(id) {
       return '';
     }
   }
+    function overviewMarkup(overview, duration) {
+    const {
+      responseTimeMs, loadTimeMs, pageSizeBytes, requests, wordCount,
+      htmlBytes, statusCode, serverIp, technologies, topKeywords
+    } = overview;
 
-  function overviewMarkup(overview, duration) {
-    const { responseTimeMs, loadTimeMs, pageSizeBytes, requests, wordCount, htmlBytes, statusCode,
-      serverIp, technologies, topKeywords } = overview;
-    const time = ms => (ms / 1000).toLocaleString(ar ? 'ar' : 'en', { maximumFractionDigits: 2 }) + ' s';
-    const size = bytes => (bytes >= 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : (bytes / 1024).toFixed(1) + ' KB');
+    const time = ms =>
+      (ms / 1000).toLocaleString(ar ? 'ar' : 'en', { maximumFractionDigits: 2 }) + ' s';
+    const size = bytes => bytes >= 1048576
+      ? (bytes / 1048576).toFixed(2) + ' MB'
+      : (bytes / 1024).toFixed(1) + ' KB';
+
     const metrics = [
-      [t('استجابة الخادم','Server response'),responseTimeMs,time],
-      [t('وقت التحميل','Download time'),loadTimeMs,time],
-      [t('حجم الصفحة','Page size'),pageSizeBytes,size],
-      [t('الطلبات','Requests'),requests,String],
-      [t('الكلمات','Words'),wordCount,String],
-      [t('حجم HTML','HTML size'),htmlBytes,size],
-      [t('حالة HTTP','HTTP status'),statusCode,String],
-      [t('مدة الفحص','Audit duration'),duration,time]
+      [t('استجابة الخادم', 'Server response'), responseTimeMs, time],
+      [t('وقت التحميل', 'Download time'), loadTimeMs, time],
+      [t('حجم الصفحة', 'Page size'), pageSizeBytes, size],
+      [t('الطلبات', 'Requests'), requests, String],
+      [t('الكلمات', 'Words'), wordCount, String],
+      [t('حجم HTML', 'HTML size'), htmlBytes, size],
+      [t('حالة HTTP', 'HTTP status'), statusCode, String],
+      [t('مدة الفحص', 'Audit duration'), duration, time]
     ].filter(([, value]) => Number.isFinite(value));
+
     const tech = Array.isArray(technologies) ? technologies : [];
     const words = Array.isArray(topKeywords) ? topKeywords : [];
+
     return `
-      ${overview.favicon ? `<div class="tech report-data"><strong>${t('أيقونة الموقع','Site favicon')}</strong>${valueMarkup(overview.favicon)}</div>` : ''}
+      ${overview.favicon ? `<div class="tech report-data"><strong>${t('أيقونة الموقع', 'Site favicon')}</strong>${valueMarkup(overview.favicon)}</div>` : ''}
       ${overview.description ? `<p class="overview-description" dir="auto">${esc(overview.description)}</p>` : ''}
-      ${metrics.length ? `<div class="metrics live-metrics">${metrics.map(([label,value,format])=>`<div><span>${label}</span><b dir="ltr">${esc(format(value))}</b></div>`).join('')}</div>` : ''}
-      ${tech.length ? `<div class="tech"><strong>${t('التقنيات','Technologies')}</strong>${tech.map(item=>`<span class="tag">${esc(item.name)}${item.category ? ' · '+esc(item.category) : ''}</span>`).join('')}</div>` : ''}
-      ${words.length ? `<div class="tech report-data"><strong>${t('الكلمات الأكثر تكراراً','Most frequent terms')}</strong>${words.map(item=>`<span class="tag" dir="auto">${esc(item.term)} <b>${esc(item.count)}</b></span>`).join('')}</div>` : ''}
-      ${serverIp ? `<p class="muted report-data">${t('عنوان الخادم','Server IP')} <bdi>${esc(serverIp)}</bdi></p>` : ''}
-      ${extraMarkup(overview,['title','description','favicon','responseTimeMs','loadTimeMs','pageSizeBytes','requests','wordCount','htmlBytes','statusCode','serverIp','technologies','topKeywords'])}`;
+      ${metrics.length ? `<div class="metrics live-metrics">
+        ${metrics.map(([label, value, format]) => `<div><span>${label}</span><b dir="ltr">${esc(format(value))}</b></div>`).join('')}
+      </div>` : ''}
+      ${tech.length ? `<div class="tech"><strong>${t('التقنيات', 'Technologies')}</strong>
+        ${tech.map(item => `<span class="tag">${esc(item.name)}${item.category ? ' · ' + esc(item.category) : ''}</span>`).join('')}
+      </div>` : ''}
+      ${words.length ? `<div class="tech report-data"><strong>${t('الكلمات الأكثر تكراراً', 'Most frequent terms')}</strong>
+        ${words.map(item => `<span class="tag" dir="auto">${esc(item.term)} <b>${esc(item.count)}</b></span>`).join('')}
+      </div>` : ''}
+      ${serverIp ? `<p class="muted report-data">${t('عنوان الخادم', 'Server IP')} <bdi>${esc(serverIp)}</bdi></p>` : ''}
+      ${extraMarkup(overview, [
+        'title', 'description', 'favicon', 'responseTimeMs', 'loadTimeMs', 'pageSizeBytes',
+        'requests', 'wordCount', 'htmlBytes', 'statusCode', 'serverIp', 'technologies', 'topKeywords'
+      ])}`;
   }
 
   function sharingMarkup(sharing) {
     const previews = Array.isArray(sharing.previews) ? sharing.previews : [];
     const icons = Array.isArray(sharing.icons) ? sharing.icons : [];
     const tags = Array.isArray(sharing.tags) ? sharing.tags : [];
-    const assets = [[t('صورة Open Graph','Open Graph image'),sharing.ogImage],
-      [t('صورة X','X image'),sharing.twitterImage],
-      ...icons.map(icon=>[icon.kind ?? t('أيقونة','Icon'),icon])].filter(([,asset])=>asset);
-    if (!Object.keys(sharing).length) return '';
-    const toneNames = {pass:t('ناجح','Passed'),warn:t('تنبيه','Warning'),fail:t('بحاجة لإصلاح','Failed'),info:t('معلومة','Info')};
-    const toneStyles = {pass:'p',warn:'w',fail:'f',info:'i'};
-    return `<section class="panel" id="live-sharing">
-      <div class="split"><h2>${t('معاينات المشاركة','Share previews')}</h2><small class="muted">${previews.length}</small></div>
-      ${previews.length ? `<div class="tabs report-data" id="live-share-tabs">
-      <button class="btn selected" data-share="all" aria-pressed="true">${t('الكل','All')}</button>
-      ${previews.map((preview,index)=>`<button class="btn" data-share="${index}" aria-pressed="false">${esc(preview.name ?? preview.platform)}</button>`).join('')}</div>
-      <div class="shares">${previews.map((preview,index)=>`<article class="share" data-preview="${index}">
-      <header><strong>${esc(preview.name ?? preview.platform)}</strong></header>
-      <div class="embed"><div class="mock">
-      ${mediaMarkup(preview.icon,'preview-icon')}
-      <small dir="auto">${esc(preview.siteName ?? preview.domain)}</small>
-      <small dir="auto">${esc(preview.displayUrl)}</small>
-      ${preview.title ? `<strong dir="auto">${esc(preview.title)}</strong>` : ''}
-      ${preview.description ? `<p dir="auto">${esc(preview.description)}</p>` : ''}
-      ${mediaMarkup(preview.image,preview.layout==='small'?'preview-small':'preview-image')}</div></div>
-      ${Array.isArray(preview.notes) ? preview.notes.map(note=>`<div class="share-note" dir="auto"><b class="tag ${Object.hasOwn(toneStyles,note.tone)?toneStyles[note.tone]:'i'}">${Object.hasOwn(toneNames,note.tone)?toneNames[note.tone]:esc(note.tone)}</b> ${esc(translate(note.text))}</div>`).join('') : ''}
-      ${extraMarkup(preview,['name','platform','siteName','domain','displayUrl','title','description','image','icon','layout','notes'])}
-      </article>`).join('')}</div>` : `<p class="muted report-data">${t('لم تتوفر معاينات لهذا التقرير.','No previews are available for this report.')}</p>`}
-      ${assets.length ? `<h3 class="subhead">${t('صور المشاركة والأيقونات','Share images and icons')}</h3>
-      <div class="assets">${assets.map(([label,asset])=>`<article class="asset"><strong>${esc(label)}</strong>
-      ${asset.ok === true ? mediaMarkup(asset.url,'asset-image') : ''}
-      <dl class="evidence-grid">${fieldsMarkup(asset)}</dl></article>`).join('')}</div>` : ''}
-      ${sharing.manifest ? `<h3 class="subhead">${t('ملف تعريف تطبيق الويب','Web app manifest')}</h3>
-      <dl class="evidence-grid">${fieldsMarkup(sharing.manifest)}</dl>` : ''}
-      ${sharing.themeColor ? `<p class="report-data">${t('لون الواجهة','Theme color')} <bdi>${esc(sharing.themeColor)}</bdi></p>` : ''}
-      ${tags.length ? `<details class="report-extra"><summary>${t('كل وسوم المشاركة والأيقونات','All social and icon tags')} <b>${tags.length}</b></summary>
-      ${evidenceMarkup({kind:'table',columns:[t('المجموعة','Group'),t('الوسم','Tag'),t('القيمة','Value')],rows:tags.map(tag=>[tag.group,tag.key,tag.value])})}</details>` : ''}
-      ${extraMarkup(sharing,['previews','icons','tags','ogImage','twitterImage','manifest','themeColor'])}
-      </section>`;
-  }
+    const assets = [
+      [t('صورة Open Graph', 'Open Graph image'), sharing.ogImage],
+      [t('صورة X', 'X image'), sharing.twitterImage],
+      ...icons.map(icon => [icon.kind ?? t('أيقونة', 'Icon'), icon])
+    ].filter(([, asset]) => asset);
 
-  function checkDetails(check) {
-    const details = Array.isArray(check.details) ? check.details.filter(block=>block && typeof block==='object').map(evidenceMarkup).join('') : '';
+    if (!Object.keys(sharing).length) return '';
+
+    const toneNames = {
+      pass: t('ناجح', 'Passed'),
+      warn: t('تنبيه', 'Warning'),
+      fail: t('بحاجة لإصلاح', 'Failed'),
+      info: t('معلومة', 'Info')
+    };
+    const toneStyles = { pass: 'p', warn: 'w', fail: 'f', info: 'i' };
+
+    return `<section class="panel" id="live-sharing">
+      <div class="split">
+        <h2>${t('معاينات المشاركة', 'Share previews')}</h2>
+        <small class="muted">${previews.length}</small>
+      </div>
+      ${previews.length ? `<div class="tabs report-data" id="live-share-tabs">
+        <button class="btn selected" data-share="all" aria-pressed="true">${t('الكل', 'All')}</button>
+        ${previews.map((preview, index) => `<button class="btn" data-share="${index}" aria-pressed="false">${esc(preview.name ?? preview.platform)}</button>`).join('')}
+      </div>
+      <div class="shares">${previews.map((preview, index) => `<article class="share" data-preview="${index}">
+        <header><strong>${esc(preview.name ?? preview.platform)}</strong></header>
+        <div class="embed"><div class="mock">
+          ${mediaMarkup(preview.icon, 'preview-icon')}
+          <small dir="auto">${esc(preview.siteName ?? preview.domain)}</small>
+          <small dir="auto">${esc(preview.displayUrl)}</small>
+          ${preview.title ? `<strong dir="auto">${esc(preview.title)}</strong>` : ''}
+          ${preview.description ? `<p dir="auto">${esc(preview.description)}</p>` : ''}
+          ${mediaMarkup(preview.image, preview.layout === 'small' ? 'preview-small' : 'preview-image')}
+        </div></div>
+        ${Array.isArray(preview.notes) ? preview.notes.map(note => `<div class="share-note" dir="auto">
+          <b class="tag ${Object.hasOwn(toneStyles, note.tone) ? toneStyles[note.tone] : 'i'}">${Object.hasOwn(toneNames, note.tone) ? toneNames[note.tone] : esc(note.tone)}</b>
+          ${esc(translate(note.text))}
+        </div>`).join('') : ''}
+        ${extraMarkup(preview, ['name', 'platform', 'siteName', 'domain', 'displayUrl', 'title', 'description', 'image', 'icon', 'layout', 'notes'])}
+      </article>`).join('')}</div>` : `<p class="muted report-data">${t('لم تتوفر معاينات لهذا التقرير.', 'No previews are available for this report.')}</p>`}
+      ${assets.length ? `<h3 class="subhead">${t('صور المشاركة والأيقونات', 'Share images and icons')}</h3>
+        <div class="assets">${assets.map(([label, asset]) => `<article class="asset">
+          <strong>${esc(label)}</strong>
+          ${asset.ok === true ? mediaMarkup(asset.url, 'asset-image') : ''}
+          <dl class="evidence-grid">${fieldsMarkup(asset)}</dl>
+        </article>`).join('')}</div>` : ''}
+      ${sharing.manifest ? `<h3 class="subhead">${t('ملف تعريف تطبيق الويب', 'Web app manifest')}</h3>
+        <dl class="evidence-grid">${fieldsMarkup(sharing.manifest)}</dl>` : ''}
+      ${sharing.themeColor ? `<p class="report-data">${t('لون الواجهة', 'Theme color')} <bdi>${esc(sharing.themeColor)}</bdi></p>` : ''}
+      ${tags.length ? `<details class="report-extra">
+        <summary>${t('كل وسوم المشاركة والأيقونات', 'All social and icon tags')} <b>${tags.length}</b></summary>
+        ${evidenceMarkup({
+          kind: 'table',
+          columns: [t('المجموعة', 'Group'), t('الوسم', 'Tag'), t('القيمة', 'Value')],
+          rows: tags.map(tag => [tag.group, tag.key, tag.value])
+        })}
+      </details>` : ''}
+      ${extraMarkup(sharing, ['previews', 'icons', 'tags', 'ogImage', 'twitterImage', 'manifest', 'themeColor'])}
+    </section>`;
+  }
+    function checkDetails(check) {
+    const details = Array.isArray(check.details)
+      ? check.details.filter(block => block && typeof block === 'object').map(evidenceMarkup).join('')
+      : '';
+
     return [
-      check.recommendation ? `<div class="fix"><small>${t('طريقة الإصلاح','HOW TO FIX')}</small><p dir="auto">${esc(translate(check.recommendation,true))}</p></div>` : '',
+      check.recommendation ? `<div class="fix"><small>${t('طريقة الإصلاح', 'HOW TO FIX')}</small><p dir="auto">${esc(translate(check.recommendation, true))}</p></div>` : '',
       details ? `<div class="evidence">${details}</div>` : '',
-      details || check.recommendation ? '' : `<div class="fix"><small>${t('النتيجة','RESULT')}</small><p dir="auto">${esc(translate(check.summary))}</p></div>`
+      details || check.recommendation ? '' : `<div class="fix"><small>${t('النتيجة', 'RESULT')}</small><p dir="auto">${esc(translate(check.summary))}</p></div>`
     ].join('');
   }
+
   const states = {
-    pass:['p','✓',t('ناجح','Passed')],
-    warn:['w','!',t('تنبيه','To improve')],
-    fail:['f','×',t('بحاجة لإصلاح','Failed')],
-    info:['i','i',t('معلومة','Info')]
+    pass: ['p', '✓', t('ناجح', 'Passed')],
+    warn: ['w', '!', t('تنبيه', 'To improve')],
+    fail: ['f', '×', t('بحاجة لإصلاح', 'Failed')],
+    info: ['i', 'i', t('معلومة', 'Info')]
   };
-  const stateFor = check => Object.hasOwn(states,check.status) ? states[check.status] : states.info;
+
+  const stateFor = check => Object.hasOwn(states, check.status) ? states[check.status] : states.info;
+
   const dot = check => {
-    const [style,symbol,label] = stateFor(check);
+    const [style, symbol, label] = stateFor(check);
     return `<span class="state ${style}" aria-label="${label}">${symbol}</span>`;
   };
-  const ring = (score,grade,small=false) => {
+
+  const ring = (score, grade, small = false) => {
     if (typeof score !== 'number' || !Number.isFinite(score)) return '';
-    const percent = Math.max(0,Math.min(100,score));
-    return `<div class="ring ${small?'mini':''}" style="--score:${percent};--tone:${percent<80?'#da9a22':'#1daa84'}"><div><b>${esc(grade ?? score)}</b><span dir="ltr">${score} / 100</span></div></div>`;
+    const percent = Math.max(0, Math.min(100, score));
+    return `<div class="ring ${small ? 'mini' : ''}" style="--score:${percent};--tone:${percent < 80 ? '#da9a22' : '#1daa84'}">
+      <div><b>${esc(grade ?? score)}</b><span dir="ltr">${score} / 100</span></div>
+    </div>`;
   };
 
   try {
     if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) throw new Error('معرّف التقرير غير صالح.');
-    const response = await fetch('/api/reports/'+encodeURIComponent(id), {
-      headers: {Accept:'application/json'}, cache:'no-store'
+    const response = await fetch('/api/reports/' + encodeURIComponent(id), {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store'
     });
+
     if (response.status === 404) throw new Error('التقرير غير موجود. تأكد من رابط التقرير أو أعد الفحص.');
     if (!response.ok) throw new Error('تعذّر تحميل التقرير من خدمة الفحص.');
+
     const report = await response.json();
     if (!Array.isArray(report.checks) || report.id !== id) {
       throw new Error('البيانات المستلمة لا تطابق التقرير المطلوب.');
     }
-    const checks = report.checks.map((check,index)=>({...check,anchor:'check-'+index}));
-    const categories = new Map((report.categories ?? []).map(category=>[category.id,{...category,checks:[]}]));
+
+    const checks = report.checks.map((check, index) => ({ ...check, anchor: 'check-' + index }));
+    const categories = new Map((report.categories ?? []).map(category => [
+      category.id, { ...category, checks: [] }
+    ]));
+
     for (const check of checks) {
       const key = check.category ?? 'other';
-      if (!categories.has(key)) categories.set(key,{name:key==='other'?'Other checks':key,checks:[]});
+      if (!categories.has(key)) categories.set(key, { name: key === 'other' ? 'Other checks' : key, checks: [] });
       categories.get(key).checks.push(check);
     }
-    const groups = Array.from(categories.values()).filter(group=>group.checks.length);
-    const needsWork = checks.filter(check=>['warn','fail'].includes(check.status));
-    const passed = checks.filter(check=>check.status==='pass').length;
-    const ranks = new Map([['high',0],['medium',1],['low',2]]);
-    const priority = [...needsWork].sort((a,b)=>
-      (ranks.get(a.priority) ?? 3)-(ranks.get(b.priority) ?? 3)
-      || Number(b.status==='fail')-Number(a.status==='fail')
-      || (Number(b.weight)||0)-(Number(a.weight)||0)
-    ).slice(0,10);
+
+    const groups = Array.from(categories.values()).filter(group => group.checks.length);
+    const needsWork = checks.filter(check => ['warn', 'fail'].includes(check.status));
+    const passed = checks.filter(check => check.status === 'pass').length;
+    const ranks = new Map([['high', 0], ['medium', 1], ['low', 2]]);
+
+    const priority = [...needsWork].sort((a, b) =>
+      (ranks.get(a.priority) ?? 3) - (ranks.get(b.priority) ?? 3)
+      || Number(b.status === 'fail') - Number(a.status === 'fail')
+      || (Number(b.weight) || 0) - (Number(a.weight) || 0)
+    ).slice(0, 10);
+
     const domain = report.domain ?? report.finalUrl ?? report.url ?? 'SEO report';
     const url = report.finalUrl ?? report.url;
     const date = new Date(report.createdAt);
-    const formatted = Number.isNaN(date.valueOf())?'':date.toLocaleString('en-GB');
+    const formatted = Number.isNaN(date.valueOf()) ? '' : date.toLocaleString('en-GB');
     const overview = report.overview ?? {};
     const sharing = report.sharing ?? {};
-    document.title = brand+' — '+domain;
+
+    document.title = brand + ' — ' + domain;
     hostTag.textContent = domain;
-    const metric = (label,value)=>`<div><span>${label}</span><b>${esc(value)}</b></div>`;
+    const metric = (label, value) => `<div><span>${label}</span><b>${esc(value)}</b></div>`;
+
     main.innerHTML = `
-      <section class="panel hero" id="overall"><div class="heroTop"><div>
-      <p class="overline">${t('تقرير فحص السيو','SEO report')} ${formatted?'· '+esc(formatted):''}</p>
-      <h1 dir="auto">${esc(overview.title ?? domain)}</h1><p class="muted" style="overflow-wrap:anywhere">${esc(url)}</p>
-      ${report.url && report.url !== url ? `<p class="muted" style="overflow-wrap:anywhere">${t('الرابط المدخل','Submitted URL')} <bdi>${esc(report.url)}</bdi></p>` : ''}
-      <p style="margin-top:12px">${needsWork.length} ${t('ملاحظة تحتاج متابعة','things to improve')}</p></div>
-      ${ring(report.score,report.grade)}</div>
-      <div class="metrics">${metric(t('الفحوصات','Checks'),checks.length)}${metric(t('ناجح','Passed'),passed)}
-      ${metric(t('بحاجة لمتابعة','Needs work'),needsWork.length)}${metric(t('الأقسام','Categories'),groups.length)}</div>${overviewMarkup(overview,report.durationMs)}</section>
-      ${priority.length?`<section class="panel"><div class="split"><h2>${t('أولويات الإصلاح','Fix these first')}</h2><small class="muted">${t('أهم','Top')} ${priority.length} ${t('من','of')} ${needsWork.length}</small></div>
-      ${priority.map((check,index)=>`<div class="row"><small>${index+1}</small>${dot(check)}
-      <a href="#${check.anchor}"><strong>${esc(checkTitle(check))}</strong><p>${esc(translate(check.summary))}</p></a>
-      ${check.priority?`<span class="tag">${esc(check.priority)} priority</span>`:''}</div>`).join('')}</section>`:''}
+      <section class="panel hero" id="overall">
+        <div class="heroTop">
+          <div>
+            <p class="overline">${t('تقرير فحص السيو', 'SEO report')} ${formatted ? '· ' + esc(formatted) : ''}</p>
+            <h1 dir="auto">${esc(overview.title ?? domain)}</h1>
+            <p class="muted" style="overflow-wrap:anywhere">${esc(url)}</p>
+            ${report.url && report.url !== url ? `<p class="muted" style="overflow-wrap:anywhere">${t('الرابط المدخل', 'Submitted URL')} <bdi>${esc(report.url)}</bdi></p>` : ''}
+            <p style="margin-top:12px">${needsWork.length} ${t('ملاحظة تحتاج متابعة', 'things to improve')}</p>
+          </div>
+          ${ring(report.score, report.grade)}
+        </div>
+        <div class="metrics">
+          ${metric(t('الفحوصات', 'Checks'), checks.length)}
+          ${metric(t('ناجح', 'Passed'), passed)}
+          ${metric(t('بحاجة لمتابعة', 'Needs work'), needsWork.length)}
+          ${metric(t('الأقسام', 'Categories'), groups.length)}
+        </div>
+        ${overviewMarkup(overview, report.durationMs)}
+      </section>
+
+      ${priority.length ? `<section class="panel">
+        <div class="split">
+          <h2>${t('أولويات الإصلاح', 'Fix these first')}</h2>
+          <small class="muted">${t('أهم', 'Top')} ${priority.length} ${t('من', 'of')} ${needsWork.length}</small>
+        </div>
+        ${priority.map((check, index) => `<div class="row">
+          <small>${index + 1}</small>
+          ${dot(check)}
+          <a href="#${check.anchor}"><strong>${esc(checkTitle(check))}</strong><p>${esc(translate(check.summary))}</p></a>
+          ${check.priority ? `<span class="tag">${esc(check.priority)} priority</span>` : ''}
+        </div>`).join('')}
+      </section>` : ''}
+
       ${sharingMarkup(sharing)}
+
       <div class="tabs" id="live-filters" style="margin:15px 0">
-      <button class="btn selected" data-filter="all" aria-pressed="true">${t('كل الفحوصات','All checks')} &nbsp; ${checks.length}</button>
-      <button class="btn" data-filter="needs" aria-pressed="false">${t('بحاجة لمتابعة','Needs work')} &nbsp; ${needsWork.length}</button>
-      <button class="btn" data-filter="pass" aria-pressed="false">${t('ناجح','Passed')} &nbsp; ${passed}</button></div>
-      ${groups.map((group,index)=>`<section class="panel report-cat" id="category-${index}"><div class="sect-head">
-      <div class="sectionTitle"><h2>${esc(categoryName(group))}</h2></div>
-      <div class="label">${Object.entries(states).map(([key,[style,,label]])=>{
-        const count=group.checks.filter(check=>check.status===key).length;
-        return count?`<span class="tag ${style}">${count} ${label}</span>`:'';
-      }).join('')}</div>${ring(group.score,group.grade,true)}</div>
-      ${group.checks.map(check=>`<details class="check" id="${check.anchor}" data-state="${esc(check.status)}" ${check.status==='fail'?'open':''}>
-      <summary>${dot(check)}<div><strong>${esc(checkTitle(check))}</strong><p>${esc(translate(check.summary))}</p></div></summary>
-      ${checkDetails(check)}</details>`).join('')}</section>`).join('')}
+        <button class="btn selected" data-filter="all" aria-pressed="true">${t('كل الفحوصات', 'All checks')} &nbsp; ${checks.length}</button>
+        <button class="btn" data-filter="needs" aria-pressed="false">${t('بحاجة لمتابعة', 'Needs work')} &nbsp; ${needsWork.length}</button>
+        <button class="btn" data-filter="pass" aria-pressed="false">${t('ناجح', 'Passed')} &nbsp; ${passed}</button>
+      </div>
+
+      ${groups.map((group, index) => `<section class="panel report-cat" id="category-${index}">
+        <div class="sect-head">
+          <div class="sectionTitle"><h2>${esc(categoryName(group))}</h2></div>
+          <div class="label">${Object.entries(states).map(([key, [style, , label]]) => {
+            const count = group.checks.filter(check => check.status === key).length;
+            return count ? `<span class="tag ${style}">${count} ${label}</span>` : '';
+          }).join('')}</div>
+          ${ring(group.score, group.grade, true)}
+        </div>
+        ${group.checks.map(check => `<details class="check" id="${check.anchor}" data-state="${esc(check.status)}" ${check.status === 'fail' ? 'open' : ''}>
+          <summary>${dot(check)}<div><strong>${esc(checkTitle(check))}</strong><p>${esc(translate(check.summary))}</p></div></summary>
+          ${checkDetails(check)}
+        </details>`).join('')}
+      </section>`).join('')}
+
       <footer class="foot">${esc(brand)}</footer>`;
-    nav.innerHTML = `<a href="#overall"><strong>◉ &nbsp; ${t('الملخّص','Overall')}</strong><div class="muted">${esc(report.score)} / 100</div></a><small>${t('الأقسام','Categories')}</small>
-    ${groups.map((group,index)=>`<a href="#category-${index}"><div class="widget"><div class="range"><strong>${esc(categoryName(group))}</strong></div><span class="sideGrade">${esc(group.grade)}</span></div></a>`).join('')}`;
+
+    nav.innerHTML = `
+      <a href="#overall">
+        <strong>◉ &nbsp; ${t('الملخّص', 'Overall')}</strong>
+        <div class="muted">${esc(report.score)} / 100</div>
+      </a>
+      <small>${t('الأقسام', 'Categories')}</small>
+      ${groups.map((group, index) => `<a href="#category-${index}">
+        <div class="widget">
+          <div class="range"><strong>${esc(categoryName(group))}</strong></div>
+          <span class="sideGrade">${esc(group.grade)}</span>
+        </div>
+      </a>`).join('')}`;
+
     if (document.querySelector('#live-sharing')) {
       const link = document.createElement('a');
       link.href = '#live-sharing';
-      link.textContent = t('معاينات المشاركة','Share previews');
+      link.textContent = t('معاينات المشاركة', 'Share previews');
       nav.append(link);
     }
-        const uxDevices = Array.isArray(report.ux)
-      ? report.ux.filter(item => item && ['mobile', 'desktop'].includes(item.device))
-      : [];
+        const uxDevices = ['mobile', 'desktop'].flatMap(device => {
+      const result = Array.isArray(report.ux) && report.ux.find(item => item?.device === device);
+      return result ? [result] : [];
+    });
 
     if (uxDevices.length) {
       const uxTitle = t('التصميم وتجربة المستخدم', 'Design and user experience');
@@ -524,142 +1034,250 @@ async function showLiveReport(id) {
       uxPanel.id = 'live-ux';
       uxPanel.setAttribute('aria-labelledby', 'ux-title');
 
-      const items = value => Array.isArray(value) ? value.filter(Boolean) : [];
-      const field = (label, value) =>
-        typeof value === 'string' && value.trim()
-          ? `<p><strong>${label}</strong> <bdi>${esc(value)}</bdi></p>`
-          : '';
+      const asList = value => Array.isArray(value) ? value : [];
+      const hasText = value => typeof value === 'string' && value.trim();
+      const names = {
+        mobile: t('الموبايل', 'Mobile'),
+        desktop: t('الديسكتوب', 'Desktop')
+      };
+      const priorities = [
+        ['high', t('عالية', 'High'), 'f'],
+        ['medium', t('متوسطة', 'Medium'), 'w'],
+        ['low', t('منخفضة', 'Low'), 'i']
+      ];
 
-      const priorities = new Map([
-        ['high', t('عالية', 'High')],
-        ['medium', t('متوسطة', 'Medium')],
-        ['low', t('منخفضة', 'Low')]
-      ]);
+      const findingList = result =>
+        asList(result.findings).filter(issue => hasText(issue?.title));
+
+      const field = (label, value, className = '') => hasText(value)
+        ? `<div class="${className}"><dt>${label}</dt><dd dir="auto">${esc(value)}</dd></div>`
+        : '';
+
+      const card = (title, body, badge = '') => `<details class="ux-card">
+        <summary><strong dir="auto">${esc(title)}</strong>${badge}</summary>
+        ${body ? `<dl>${body}</dl>` : ''}
+      </details>`;
+
+      const pill = (label, style) => `<span class="ux-pill ${style}">${label}</span>`;
 
       uxPanel.innerHTML = `
-        <h2 id="ux-title">${uxTitle}</h2>
-        <p class="muted">${t(
-          'تحليل بصري مبني على لقطات الصفحة.',
-          'Visual analysis based on page screenshots.'
-        )}</p>
-        ${uxDevices.map(({ device, findings, sections, coverage }) => `
-          <div style="margin-block:20px">
-            <h3>${device === 'mobile' ? t('الموبايل', 'Mobile') : t('الديسكتوب', 'Desktop')}</h3>
-            ${typeof coverage?.footer_visible === 'boolean' ? `<p class="muted">${
-              coverage.footer_visible
-                ? t('التذييل ظاهر في اللقطة', 'Footer visible in the screenshot')
-                : t('التذييل خارج اللقطة', 'Footer outside the screenshot')
-            }</p>` : ''}
-            ${items(coverage?.limitations).map(limit =>
-              field(t('حدود التحليل', 'Analysis limitations'), limit)
-            ).join('')}
-            <h4>${t('الملاحظات والتوصيات', 'Findings and recommendations')}</h4>
-            ${items(findings).filter(issue => typeof issue.title === 'string' && issue.title.trim())
-              .map(issue => `
-                <article style="border:1px solid #dce5eb;border-radius:10px;padding:12px;margin-block:8px;break-inside:avoid">
-                  <strong dir="auto">${esc(issue.title)}</strong>
-                  ${field(t('الأولوية', 'Priority'), priorities.get(issue.priority))}
-                  ${field(t('المكان', 'Location'), issue.location)}
-                  ${field(t('الدليل من اللقطة', 'Visible evidence'), issue.visible_evidence)}
-                  ${field(t('الأثر المحتمل', 'Potential impact'), issue.potential_impact)}
-                  ${field(t('التعديل المقترح', 'Recommendation'), issue.recommendation)}
-                </article>
-              `).join('') || `<p class="muted">${t('لا توجد ملاحظات مسجّلة.', 'No findings recorded.')}</p>`}
-            ${items(sections).length ? `<h4>${t('مراجعة أقسام الصفحة', 'Page section review')}</h4>` : ''}
-            ${items(sections).filter(area => typeof area.name === 'string' && area.name.trim())
-              .map(area => `
-                <article style="border:1px solid #dce5eb;border-radius:10px;padding:12px;margin-block:8px;break-inside:avoid">
-                  <strong dir="auto">${esc(area.name)}</strong>
-                  ${field(t('المكان', 'Location'), area.location)}
-                  ${field(t('الملاحظة', 'Observation'), area.observation)}
-                  ${field(t('الدليل من اللقطة', 'Visible evidence'), area.visible_evidence)}
-                </article>
-              `).join('')}
+        <header class="ux-intro">
+          <span class="ux-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="13" rx="2"/>
+              <path d="M8 21h8m-4-4v4M3 8h18"/>
+            </svg>
+          </span>
+          <div>
+            <h2 id="ux-title">${uxTitle}</h2>
+            <p class="muted">${t(
+              'تحليل بصري مبني على لقطات الصفحة.',
+              'Visual analysis based on page screenshots.'
+            )}</p>
           </div>
-        `).join('')}
+        </header>
+
+        <div class="ux-controls" role="group" aria-label="${t('الجهاز', 'Device')}">
+          ${uxDevices.map((result, index) => `<button type="button" class="ux-control"
+            aria-controls="ux-${result.device}" aria-pressed="${index === 0}">
+            ${names[result.device]} <span class="ux-count">${findingList(result).length}</span>
+          </button>`).join('')}
+        </div>
+
+        ${uxDevices.map((result, index) => {
+          const { device, sections, coverage } = result;
+          const findings = findingList(result);
+          const issues = priorities
+            .flatMap(([priority]) => findings.filter(issue => issue.priority === priority))
+            .concat(findings.filter(issue => !priorities.some(([priority]) => issue.priority === priority)));
+          const areas = asList(sections).filter(area => hasText(area?.name));
+          const limitations = asList(coverage?.limitations).filter(hasText);
+          const footer = typeof coverage?.footer_visible === 'boolean'
+            ? coverage.footer_visible
+              ? t('التذييل ظاهر في اللقطة', 'Footer visible in the screenshot')
+              : t('التذييل خارج اللقطة', 'Footer outside the screenshot')
+            : '';
+
+          return `<section class="ux-device" id="ux-${device}"
+            data-active="${index === 0}" aria-labelledby="ux-heading-${device}">
+            <h3 id="ux-heading-${device}">${names[device]}</h3>
+            ${issues.length ? `<div class="ux-summary">${priorities.map(([priority, label, style]) => {
+              const count = issues.filter(issue => issue.priority === priority).length;
+              return count ? pill(`${label} · ${count}`, style) : '';
+            }).join('')}</div>` : ''}
+
+            <h4>${t('الملاحظات والتوصيات', 'Findings and recommendations')}</h4>
+            <div class="ux-list">${issues.map(issue => {
+              const priority = priorities.find(([key]) => key === issue.priority);
+              return card(
+                issue.title,
+                field(t('المكان', 'Location'), issue.location) +
+                field(t('الدليل من اللقطة', 'Visible evidence'), issue.visible_evidence) +
+                field(t('الأثر المحتمل', 'Potential impact'), issue.potential_impact) +
+                field(t('التعديل المقترح', 'Recommendation'), issue.recommendation, 'ux-action'),
+                priority ? pill(priority[1], priority[2]) : ''
+              );
+            }).join('') || `<p class="muted">${t('لا توجد ملاحظات مسجّلة.', 'No findings recorded.')}</p>`}</div>
+
+            ${areas.length ? `<h4>${t('مراجعة أقسام الصفحة', 'Page section review')}</h4>
+              <div class="ux-list">${areas.map(area => card(
+                area.name,
+                field(t('المكان', 'Location'), area.location) +
+                field(t('الملاحظة', 'Observation'), area.observation) +
+                field(t('الدليل من اللقطة', 'Visible evidence'), area.visible_evidence)
+              )).join('')}</div>` : ''}
+
+            ${footer || limitations.length ? `<div class="ux-coverage">
+              ${footer ? `<p>${footer}</p>` : ''}
+              ${limitations.length ? `<p>${t('حدود التحليل', 'Analysis limitations')}</p>
+                <ul>${limitations.map(limit => `<li dir="auto">${esc(limit)}</li>`).join('')}</ul>` : ''}
+            </div>` : ''}
+          </section>`;
+        }).join('')}
       `;
 
       main.querySelector('#live-filters').before(uxPanel);
+
       const uxLink = document.createElement('a');
       uxLink.href = '#live-ux';
       uxLink.textContent = uxTitle;
       nav.append(uxLink);
-    }
 
-    nav.hidden = false;
+      const controls = [...uxPanel.querySelectorAll('.ux-control')];
+      const devicePanels = [...uxPanel.querySelectorAll('.ux-device')];
+
+      controls.forEach(button => button.addEventListener('click', () => {
+        controls.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+        devicePanels.forEach(panel => {
+          panel.dataset.active = String(panel.id === button.getAttribute('aria-controls'));
+        });
+      }));
+
+      let uxPrintState;
+      window.addEventListener('beforeprint', () => {
+        if (uxPrintState) return;
+        uxPrintState = [...uxPanel.querySelectorAll('details')].map(detail => [detail, detail.open]);
+        uxPrintState.forEach(([detail]) => { detail.open = true; });
+      });
+      window.addEventListener('afterprint', () => {
+        uxPrintState?.forEach(([detail, open]) => { detail.open = open; });
+        uxPrintState = undefined;
+      });
+    }
+        nav.hidden = false;
     header.hidden = false;
     hostTag.hidden = false;
+
     const filterBar = document.querySelector('#live-filters');
     const allButton = filterBar.querySelector('[data-filter=all]');
     const sections = [...main.querySelectorAll('.report-cat')];
     const rows = [...main.querySelectorAll('.check')];
+
     function applyFilter(button) {
-      filterBar.querySelectorAll('button').forEach(item=>{
-        item.classList.toggle('selected',item===button);
-        item.setAttribute('aria-pressed',String(item===button));
+      filterBar.querySelectorAll('button').forEach(item => {
+        item.classList.toggle('selected', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
       });
-      const mode=button.dataset.filter;
-      for(const row of rows) row.hidden=mode!=='all' && (mode==='needs'?!['fail','warn'].includes(row.dataset.state):row.dataset.state!==mode);
-      for(const section of sections) section.hidden=[...section.querySelectorAll('.check')].every(row=>row.hidden);
+
+      const mode = button.dataset.filter;
+      for (const row of rows) {
+        row.hidden = mode !== 'all' && (
+          mode === 'needs'
+            ? !['fail', 'warn'].includes(row.dataset.state)
+            : row.dataset.state !== mode
+        );
+      }
+      for (const section of sections) {
+        section.hidden = [...section.querySelectorAll('.check')].every(row => row.hidden);
+      }
     }
-    filterBar.addEventListener('click',event=>{const btn=event.target.closest('button');if(btn)applyFilter(btn)});
-    main.addEventListener('click',event=>{
-      const link=event.target.closest('a[href^="#check-"]');
-      if(!link)return;
-      applyFilter(allButton);
-      document.getElementById(link.hash.slice(1)).open=true;
+
+    filterBar.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (button) applyFilter(button);
     });
-    document.querySelector('#copy').onclick=async()=>{
-      try { await navigator.clipboard.writeText(location.href.split('#')[0]);document.querySelector('#copy').textContent='Copied'; }
-      catch { window.prompt('Copy this report link',location.href.split('#')[0]); }
+
+    main.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#check-"]');
+      if (!link) return;
+      applyFilter(allButton);
+      document.getElementById(link.hash.slice(1)).open = true;
+    });
+
+    document.querySelector('#copy').onclick = async () => {
+      const reportLink = location.href.split('#')[0];
+      try {
+        await navigator.clipboard.writeText(reportLink);
+        document.querySelector('#copy').textContent = 'Copied';
+      } catch {
+        window.prompt('Copy this report link', reportLink);
+      }
     };
+
     const shareTabs = document.querySelector('#live-share-tabs');
     const previews = [...main.querySelectorAll('[data-preview]')];
+
     function applyShareFilter(button) {
       shareTabs.querySelectorAll('button').forEach(item => {
-        item.classList.toggle('selected',item === button);
-        item.setAttribute('aria-pressed',String(item === button));
+        item.classList.toggle('selected', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
       });
-      previews.forEach(card => { card.hidden = button.dataset.share !== 'all' && card.dataset.preview !== button.dataset.share; });
+
+      previews.forEach(card => {
+        card.hidden = button.dataset.share !== 'all' && card.dataset.preview !== button.dataset.share;
+      });
     }
-    shareTabs?.addEventListener('click',event => {
+
+    shareTabs?.addEventListener('click', event => {
       const button = event.target.closest('button');
       if (button) applyShareFilter(button);
     });
+
     let printState;
-    window.addEventListener('beforeprint',()=>{
-      if(printState)return;
-      printState={filter:filterBar.querySelector('.selected'),open:rows.map(row=>row.open),
-        share:shareTabs?.querySelector('.selected'),
-        extras:[...main.querySelectorAll('.report-extra')].map(section=>[section,section.open])};
+    window.addEventListener('beforeprint', () => {
+      if (printState) return;
+
+      printState = {
+        filter: filterBar.querySelector('.selected'),
+        open: rows.map(row => row.open),
+        share: shareTabs?.querySelector('.selected'),
+        extras: [...main.querySelectorAll('.report-extra')].map(section => [section, section.open])
+      };
+
       if (shareTabs) applyShareFilter(shareTabs.firstElementChild);
-      printState.extras.forEach(([section])=>{section.open=true});
-      applyFilter(allButton);rows.forEach(row=>{row.open=true});
+      printState.extras.forEach(([section]) => { section.open = true; });
+      applyFilter(allButton);
+      rows.forEach(row => { row.open = true; });
     });
-    window.addEventListener('afterprint',()=>{
-      if(!printState)return;
+
+    window.addEventListener('afterprint', () => {
+      if (!printState) return;
+
       applyFilter(printState.filter);
       if (printState.share) applyShareFilter(printState.share);
-      printState.extras.forEach(([section,open])=>{section.open=open});
-      rows.forEach((row,index)=>{row.open=printState.open[index]});
-      printState=null;
+      printState.extras.forEach(([section, open]) => { section.open = open; });
+      rows.forEach((row, index) => { row.open = printState.open[index]; });
+      printState = null;
     });
-const pdfButton = document.querySelector('#print');
-pdfButton.textContent = t('تحميل PDF', 'Download PDF');
 
-pdfButton.onclick = () => {
-  const url = new URL('/api/pdf', location.origin);
-  url.searchParams.set('id', id);
-  url.searchParams.set('lang', ar ? 'ar' : 'en');
-  location.assign(url.href);
-};  } catch(error) {
+    const pdfButton = document.querySelector('#print');
+    pdfButton.textContent = t('تحميل PDF', 'Download PDF');
+
+    pdfButton.onclick = () => {
+      const url = new URL('/api/pdf', location.origin);
+      url.searchParams.set('id', id);
+      url.searchParams.set('lang', ar ? 'ar' : 'en');
+      location.assign(url.href);
+    };
+  } catch (error) {
     main.replaceChildren(notice);
-    notice.setAttribute('role','alert');
-    notice.textContent=error instanceof SyntaxError?'الخادم لم يرجع تقرير JSON صالح.':error.message;
+    notice.setAttribute('role', 'alert');
+    notice.textContent = error instanceof SyntaxError
+      ? 'الخادم لم يرجع تقرير JSON صالح.'
+      : error.message;
   }
 }
-
-const groups = [
+    const groups = [
 ['السيو داخل الصفحة','On-page SEO',`
 w~عنوان الصفحة~Title tag~العنوان قصير، 24 حرفاً.~راجع العنوان ووضّح موضوع الصفحة ضمنه.
 w~وصف الميتا~Meta description~الوصف 175 حرفاً وقد يظهر مقتطعاً.~اختصر الوصف وضع الرسالة الأساسية في بدايته.
@@ -739,74 +1357,271 @@ p~التحكم بالمقتطفات~Snippet controls~تسمح الصفحة با�
 w~الوسوم الدلالية~Semantic HTML~رُصد استخدام main فقط.~استخدم عناصر مثل header وnav وfooter حسب بنية الصفحة.
 p~ملف llms.txt~llms.txt~ينشر الموقع ملف llms.txt.
 p~التواريخ~Dates~الصفحة تحمل تاريخ النشر وتاريخ التعديل.`]
-].map(([title,english,rows])=>({title,english,checks:rows.trim().split('\n').map(row=>{const [state,name,original,summary,advice]=row.split('~');return {state,name,original,summary,advice}})}));
+].map(([title, english, rows]) => ({
+  title,
+  english,
+  checks: rows.trim().split('\n').map(row => {
+    const [state, name, original, summary, advice] = row.split('~');
+    return { state, name, original, summary, advice };
+  })
+}));
 
-const config=[
-['On-page SEO','on-page','▤','#4562fa','B+',81,'What search engines read: titles, headings, content and markup.'],
-['Performance','performance','◴','#f67b15','B−',74,'How quickly the page arrives and how heavy it is.'],
-['Usability','usability','▯','#0ca497','A',90,'How the page works on phones and for everyone using it.'],
-['Security','security','◈','#8b55d9','A',91,'HTTPS, certificates, headers and email authentication.'],
-['Links','links','↗','#128eca','A+',100,'Broken links, link text and how the page links out.'],
-['Social','social','⋯','#dc477a','C+',67,'How the page looks when shared, and its social profiles.'],
-['AI search','ai-search','✧','#7da40e','A',null,'How well AI assistants and answer engines can read the page.']];
-const topNames=['Server response time','Title tag','Meta description','Share image','Number of requests','Keyword consistency','Heading structure','Structured data','Labels on forms and buttons','Render-blocking files'];
-const overview={
-'Server response time':'The server took 2.0 s to start sending the page.',
-'Title tag':'The title is short: 24 characters.',
-'Meta description':'The meta description is 175 characters and may be truncated.',
-'Share image':'The share image doesn’t load (HTTP 404).',
-'Number of requests':'The page makes 126 requests.',
-'Keyword consistency':'Only one of the most-used keywords appears in the title or meta description.',
-'Heading structure':'Heading levels are skipped once.',
-'Structured data':'1 JSON-LD block could not be parsed.',
-'Labels on forms and buttons':'The page has 1 form field without a label.',
-'Render-blocking files':'7 stylesheets block rendering.'};
-const cats=config.map(([title,id,icon,color,grade,score,description])=>({title,id,icon,color,grade,score,description,checks:groups.find(g=>g.english===title).checks.map((check,index)=>({...check,id:id+'-'+index,category:id}))}));
-const checks=cats.flatMap(cat=>cat.checks);
-const el=id=>document.getElementById(id);
-const symbols={p:'✓',w:'!',f:'×',i:'i'};
-const stateLabel={p:'Passed',w:'To improve',f:'Failed',i:'Info'};
-const dot=state=>`<span class="state ${state}" aria-label="${stateLabel[state]}">${symbols[state]}</span>`;
-const icon=cat=>`<span class="badge" style="background:${cat.color}" aria-hidden="true">${cat.icon}</span>`;
-const ring=cat=>cat.score===null?`<span class="tag">${cat.grade}</span>`:`<div class="ring mini" style="--score:${cat.score};--tone:${cat.score<80?'#da9a22':'#1daa84'}"><div><b>${cat.grade}</b><span>${cat.score}</span></div></div>`;
-const priority=check=>{
-  const index=topNames.indexOf(check.original);
-  if(index<0 && !['w','f'].includes(check.state))return '';
-  return `<span class="priority ${index>=0&&index<3?'f':index>=3?'w':'i'}">${index>=0&&index<3?'High':index>=3?'Medium':'Low'} priority</span>`;
+   const config = [
+  ['On-page SEO', 'on-page', '▤', '#4562fa', 'B+', 81, 'What search engines read: titles, headings, content and markup.'],
+  ['Performance', 'performance', '◴', '#f67b15', 'B−', 74, 'How quickly the page arrives and how heavy it is.'],
+  ['Usability', 'usability', '▯', '#0ca497', 'A', 90, 'How the page works on phones and for everyone using it.'],
+  ['Security', 'security', '◈', '#8b55d9', 'A', 91, 'HTTPS, certificates, headers and email authentication.'],
+  ['Links', 'links', '↗', '#128eca', 'A+', 100, 'Broken links, link text and how the page links out.'],
+  ['Social', 'social', '⋯', '#dc477a', 'C+', 67, 'How the page looks when shared, and its social profiles.'],
+  ['AI search', 'ai-search', '✧', '#7da40e', 'A', null, 'How well AI assistants and answer engines can read the page.']
+];
+
+const topNames = [
+  'Server response time', 'Title tag', 'Meta description', 'Share image',
+  'Number of requests', 'Keyword consistency', 'Heading structure',
+  'Structured data', 'Labels on forms and buttons', 'Render-blocking files'
+];
+
+const overview = {
+  'Server response time': 'The server took 2.0 s to start sending the page.',
+  'Title tag': 'The title is short: 24 characters.',
+  'Meta description': 'The meta description is 175 characters and may be truncated.',
+  'Share image': 'The share image doesn’t load (HTTP 404).',
+  'Number of requests': 'The page makes 126 requests.',
+  'Keyword consistency': 'Only one of the most-used keywords appears in the title or meta description.',
+  'Heading structure': 'Heading levels are skipped once.',
+  'Structured data': '1 JSON-LD block could not be parsed.',
+  'Labels on forms and buttons': 'The page has 1 form field without a label.',
+  'Render-blocking files': '7 stylesheets block rendering.'
 };
-el('nav').innerHTML=cats.map(cat=>`<a href="#${cat.id}"><div class="widget">${icon(cat)}<div class="range"><strong>${cat.title}</strong>${cat.score===null?'':`<div class="track"><i style="width:${cat.score}%;background:${cat.score<80?'#d89a25':'#1daa84'}"></i></div>`}</div><span class="sideGrade">${cat.grade}</span></div></a>`).join('');
-el('priorities').innerHTML=topNames.map((name,index)=>{const check=checks.find(c=>c.original===name);return `<div class="row"><small>${String(index+1).padStart(2,'0')}</small>${dot(check.state)}<a href="#${check.id}"><strong>${name}</strong><p>${overview[name]}</p></a>${priority(check)}${icon(cats.find(cat=>cat.id===check.category))}</div>`}).join('');
-const platforms=[
-['Google','Search result','p','Search snippet preview'],
-['Facebook','Feed post','f','The share image doesn’t load (HTTP 404).'],
-['X','Post','p','Uses the X share image.'],
-['LinkedIn','Feed post','f','The share image doesn’t load (HTTP 404).'],
-['Slack','Message unfurl','p','No og:site_name. Slack shows the domain.'],
-['Discord','Message embed','p','Preview has an image.'],
-['WhatsApp','Chat message','f','The share image doesn’t load (HTTP 404).'],
-['Telegram','Chat message','f','The share image doesn’t load (HTTP 404).'],
-['iMessage','Chat message','w','Uses the site icon when a share image is unavailable.']];
-const photo='data:image/webp;base64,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';
-function shareMock(name){
-  const hasImage=['X','Slack','Discord'].includes(name);
-  const theme=name==='WhatsApp'?'wa':name==='Telegram'?'tg':name==='iMessage'?'im':hasImage?'good':'';
-  return `<div class="mock ${theme}"><small>imtilak.ae</small><strong dir="rtl" lang="ar">امتلاك جلوبال - الإمارات</strong>${['X','iMessage','LinkedIn'].includes(name)?'':'<p dir="rtl" lang="ar">استثمر في سوق دبي العقاري مع امتلاك جلوبال.</p>'}${hasImage?`<img src="${photo}" alt="Dubai skyline and UAE flag">`:''}</div>`;
+
+const cats = config.map(([title, id, icon, color, grade, score, description]) => ({
+  title, id, icon, color, grade, score, description,
+  checks: groups.find(group => group.english === title).checks.map((check, index) => ({
+    ...check, id: id + '-' + index, category: id
+  }))
+}));
+
+const checks = cats.flatMap(cat => cat.checks);
+const el = id => document.getElementById(id);
+const symbols = { p: '✓', w: '!', f: '×', i: 'i' };
+const stateLabel = { p: 'Passed', w: 'To improve', f: 'Failed', i: 'Info' };
+
+const dot = state =>
+  `<span class="state ${state}" aria-label="${stateLabel[state]}">${symbols[state]}</span>`;
+const icon = cat =>
+  `<span class="badge" style="background:${cat.color}" aria-hidden="true">${cat.icon}</span>`;
+const ring = cat => cat.score === null
+  ? `<span class="tag">${cat.grade}</span>`
+  : `<div class="ring mini" style="--score:${cat.score};--tone:${cat.score < 80 ? '#da9a22' : '#1daa84'}">
+      <div><b>${cat.grade}</b><span>${cat.score}</span></div>
+    </div>`;
+
+const priority = check => {
+  const index = topNames.indexOf(check.original);
+  if (index < 0 && !['w', 'f'].includes(check.state)) return '';
+  const style = index >= 0 && index < 3 ? 'f' : index >= 3 ? 'w' : 'i';
+  const label = index >= 0 && index < 3 ? 'High' : index >= 3 ? 'Medium' : 'Low';
+  return `<span class="priority ${style}">${label} priority</span>`;
+};
+
+el('nav').innerHTML = cats.map(cat => `<a href="#${cat.id}">
+  <div class="widget">
+    ${icon(cat)}
+    <div class="range">
+      <strong>${cat.title}</strong>
+      ${cat.score === null ? '' : `<div class="track"><i style="width:${cat.score}%;background:${cat.score < 80 ? '#d89a25' : '#1daa84'}"></i></div>`}
+    </div>
+    <span class="sideGrade">${cat.grade}</span>
+  </div>
+</a>`).join('');
+
+el('priorities').innerHTML = topNames.map((name, index) => {
+  const check = checks.find(item => item.original === name);
+  return `<div class="row">
+    <small>${String(index + 1).padStart(2, '0')}</small>
+    ${dot(check.state)}
+    <a href="#${check.id}"><strong>${name}</strong><p>${overview[name]}</p></a>
+    ${priority(check)}
+    ${icon(cats.find(cat => cat.id === check.category))}
+  </div>`;
+}).join('');
+
+const platforms = [
+  ['Google', 'Search result', 'p', 'Search snippet preview'],
+  ['Facebook', 'Feed post', 'f', 'The share image doesn’t load (HTTP 404).'],
+  ['X', 'Post', 'p', 'Uses the X share image.'],
+  ['LinkedIn', 'Feed post', 'f', 'The share image doesn’t load (HTTP 404).'],
+  ['Slack', 'Message unfurl', 'p', 'No og:site_name. Slack shows the domain.'],
+  ['Discord', 'Message embed', 'p', 'Preview has an image.'],
+  ['WhatsApp', 'Chat message', 'f', 'The share image doesn’t load (HTTP 404).'],
+  ['Telegram', 'Chat message', 'f', 'The share image doesn’t load (HTTP 404).'],
+  ['iMessage', 'Chat message', 'w', 'Uses the site icon when a share image is unavailable.']
+];
+
+const photo = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#192637"/><circle cx="488" cy="106" r="44" fill="#c6a878"/><path d="M0 292h72v-60h64v60h32V184h58v108h35V135h42v157h29V90h20v202h32V173h52v119h48v-83h61v83h95v68H0z" fill="#101622"/></svg>'
+);
+
+function shareMock(name) {
+  const hasImage = ['X', 'Slack', 'Discord'].includes(name);
+  const theme = name === 'WhatsApp' ? 'wa' : name === 'Telegram' ? 'tg'
+    : name === 'iMessage' ? 'im' : hasImage ? 'good' : '';
+
+  return `<div class="mock ${theme}">
+    <small>imtilak.ae</small>
+    <strong dir="rtl" lang="ar">امتلاك جلوبال - الإمارات</strong>
+    ${['X', 'iMessage', 'LinkedIn'].includes(name) ? '' : '<p dir="rtl" lang="ar">استثمر في سوق دبي العقاري مع امتلاك جلوبال.</p>'}
+    ${hasImage ? `<img src="${photo}" alt="Illustrated skyline">` : ''}
+  </div>`;
 }
-el('shares').innerHTML=platforms.map(([name,type,state,note],index)=>`<article class="share" data-index="${index}"><header>${dot(state)}<strong>${name}</strong><small>${type}</small></header><div class="embed">${shareMock(name)}</div><p class="share-note">${note}</p></article>`).join('');
-el('shareTabs').innerHTML=['All',...platforms.map(p=>p[0])].map((name,index)=>`<button class="btn ${index===0?'selected':''}" aria-pressed="${index===0}" data-share="${index-1}">${name}</button>`).join('');
-function selectTab(root,button){root.querySelectorAll('button').forEach(item=>{item.classList.toggle('selected',item===button);item.setAttribute('aria-pressed',String(item===button))})}
-el('shareTabs').onclick=event=>{const btn=event.target.closest('button');if(!btn)return;selectTab(el('shareTabs'),btn);el('shares').querySelectorAll('article').forEach(card=>{card.hidden=btn.dataset.share!=='-1'&&card.dataset.index!==btn.dataset.share})};
-el('assets').innerHTML=[['og:image','HTTP 404'],['twitter:image','1600 × 900 · WebP'],['Favicon','52 × 52 · ICO'],['Favicon','32 × 32 · PNG'],['Favicon','16 × 16 · PNG'],['Apple touch icon','180 × 180'],['Manifest icon','512 × 512 · PNG']].map(([name,label])=>`<div class="asset"><strong>${name}</strong><small>${label}</small>${name==='twitter:image'?`<img src="${photo}" alt="Share image">`:''}</div>`).join('');
-el('sections').innerHTML=cats.map(cat=>`<section class="panel report-cat" id="${cat.id}"><div class="sect-head"><div class="sectionTitle">${icon(cat)}<div><h2>${cat.title}</h2><p class="muted">${cat.description}</p></div></div><div class="label">${['p','w','f'].map(s=>{const n=cat.checks.filter(c=>c.state===s).length;return n?`<span class="tag ${s}">${n} ${stateLabel[s].toLowerCase()}</span>`:''}).join('')}</div>${ring(cat)}</div>${cat.checks.map(check=>`<details class="check" id="${check.id}" data-state="${check.state}" ${check.state==='f'?'open':''}><summary>${dot(check.state)}<div><strong>${check.original}</strong><p ${overview[check.original]?'':'lang="ar" dir="rtl" style="text-align:left"'}>${overview[check.original]??check.summary}</p></div>${priority(check)}</summary><div class="fix"><small>${check.advice?'HOW TO FIX':'RESULT'}</small><p dir="rtl" lang="ar">${check.advice??check.summary}</p></div></details>`).join('')}</section>`).join('');
-const filters=[['all','All checks',checks.length],['needs','Needs work',checks.filter(c=>['f','w'].includes(c.state)).length],['p','Passed',checks.filter(c=>c.state==='p').length]];
-el('checkTabs').innerHTML=filters.map(([id,label,n])=>`<button aria-pressed="${id==='all'}" class="btn ${id==='all'?'selected':''}" data-filter="${id}">${label} &nbsp; ${n}</button>`).join('');
-function filterChecks(btn){selectTab(el('checkTabs'),btn);document.querySelectorAll('.report-cat').forEach(cat=>{const rows=Array.from(cat.querySelectorAll('.check'));rows.forEach(row=>{row.hidden=btn.dataset.filter!=='all'&&(btn.dataset.filter==='needs'?!['w','f'].includes(row.dataset.state):row.dataset.state!=='p')});cat.hidden=rows.every(row=>row.hidden)})}
-el('checkTabs').onclick=event=>{const btn=event.target.closest('button');if(btn)filterChecks(btn)};
-el('priorities').onclick=event=>{const link=event.target.closest('a');if(!link)return;filterChecks(el('checkTabs').firstElementChild);el(link.hash.slice(1)).open=true};
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);el('copy').textContent='Copied';setTimeout(()=>{el('copy').textContent='Copy link'},1500)}catch{window.prompt('Copy this report link',location.href.split('#')[0])}};
+
+el('shares').innerHTML = platforms.map(([name, type, state, note], index) =>
+  `<article class="share" data-index="${index}">
+    <header>${dot(state)}<strong>${name}</strong><small>${type}</small></header>
+    <div class="embed">${shareMock(name)}</div>
+    <p class="share-note">${note}</p>
+  </article>`
+).join('');
+
+el('shareTabs').innerHTML = ['All', ...platforms.map(platform => platform[0])]
+  .map((name, index) =>
+    `<button class="btn ${index === 0 ? 'selected' : ''}" aria-pressed="${index === 0}" data-share="${index - 1}">${name}</button>`
+  ).join('');
+
+function selectTab(root, button) {
+  root.querySelectorAll('button').forEach(item => {
+    item.classList.toggle('selected', item === button);
+    item.setAttribute('aria-pressed', String(item === button));
+  });
+}
+
+el('shareTabs').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  selectTab(el('shareTabs'), button);
+  el('shares').querySelectorAll('article').forEach(card => {
+    card.hidden = button.dataset.share !== '-1' && card.dataset.index !== button.dataset.share;
+  });
+};
+
+el('assets').innerHTML = [
+  ['og:image', 'HTTP 404'],
+  ['twitter:image', '1600 × 900 · WebP'],
+  ['Favicon', '52 × 52 · ICO'],
+  ['Favicon', '32 × 32 · PNG'],
+  ['Favicon', '16 × 16 · PNG'],
+  ['Apple touch icon', '180 × 180'],
+  ['Manifest icon', '512 × 512 · PNG']
+].map(([name, label]) => `<div class="asset">
+  <strong>${name}</strong><small>${label}</small>
+  ${name === 'twitter:image' ? `<img src="${photo}" alt="Example share image">` : ''}
+</div>`).join('');
+
+el('sections').innerHTML = cats.map(cat => `<section class="panel report-cat" id="${cat.id}">
+  <div class="sect-head">
+    <div class="sectionTitle">
+      ${icon(cat)}
+      <div><h2>${cat.title}</h2><p class="muted">${cat.description}</p></div>
+    </div>
+    <div class="label">${['p', 'w', 'f'].map(state => {
+      const count = cat.checks.filter(check => check.state === state).length;
+      return count ? `<span class="tag ${state}">${count} ${stateLabel[state].toLowerCase()}</span>` : '';
+    }).join('')}</div>
+    ${ring(cat)}
+  </div>
+
+  ${cat.checks.map(check => `<details class="check" id="${check.id}" data-state="${check.state}" ${check.state === 'f' ? 'open' : ''}>
+    <summary>
+      ${dot(check.state)}
+      <div>
+        <strong>${check.original}</strong>
+        <p ${overview[check.original] ? '' : 'lang="ar" dir="rtl" style="text-align:left"'}>${overview[check.original] ?? check.summary}</p>
+      </div>
+      ${priority(check)}
+    </summary>
+    <div class="fix">
+      <small>${check.advice ? 'HOW TO FIX' : 'RESULT'}</small>
+      <p dir="rtl" lang="ar">${check.advice ?? check.summary}</p>
+    </div>
+  </details>`).join('')}
+</section>`).join('');
+
+const filters = [
+  ['all', 'All checks', checks.length],
+  ['needs', 'Needs work', checks.filter(check => ['f', 'w'].includes(check.state)).length],
+  ['p', 'Passed', checks.filter(check => check.state === 'p').length]
+];
+
+el('checkTabs').innerHTML = filters.map(([id, label, count]) =>
+  `<button aria-pressed="${id === 'all'}" class="btn ${id === 'all' ? 'selected' : ''}" data-filter="${id}">${label} &nbsp; ${count}</button>`
+).join('');
+
+function filterChecks(button) {
+  selectTab(el('checkTabs'), button);
+  document.querySelectorAll('.report-cat').forEach(cat => {
+    const rows = [...cat.querySelectorAll('.check')];
+    rows.forEach(row => {
+      row.hidden = button.dataset.filter !== 'all' && (
+        button.dataset.filter === 'needs'
+          ? !['w', 'f'].includes(row.dataset.state)
+          : row.dataset.state !== 'p'
+      );
+    });
+    cat.hidden = rows.every(row => row.hidden);
+  });
+}
+
+el('checkTabs').onclick = event => {
+  const button = event.target.closest('button');
+  if (button) filterChecks(button);
+};
+
+el('priorities').onclick = event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  filterChecks(el('checkTabs').firstElementChild);
+  el(link.hash.slice(1)).open = true;
+};
+
+el('copy').onclick = async () => {
+  const reportLink = location.href.split('#')[0];
+  try {
+    await navigator.clipboard.writeText(reportLink);
+    el('copy').textContent = 'Copied';
+    setTimeout(() => { el('copy').textContent = 'Copy link'; }, 1500);
+  } catch {
+    window.prompt('Copy this report link', reportLink);
+  }
+};
+
 let previousPrint;
-window.addEventListener('beforeprint',()=>{if(previousPrint)return;const rows=Array.from(document.querySelectorAll('.check'));previousPrint={check:el('checkTabs').querySelector('.selected'),share:el('shareTabs').querySelector('.selected'),open:rows.map(row=>row.open)};filterChecks(el('checkTabs').firstElementChild);el('shareTabs').firstElementChild.click();rows.forEach(row=>{row.open=true})});
-window.addEventListener('afterprint',()=>{if(!previousPrint)return;filterChecks(previousPrint.check);previousPrint.share.click();document.querySelectorAll('.check').forEach((row,index)=>{row.open=previousPrint.open[index]});previousPrint=null});
-el('print').onclick=()=>window.print();
+
+window.addEventListener('beforeprint', () => {
+  if (previousPrint) return;
+  const rows = [...document.querySelectorAll('.check')];
+  previousPrint = {
+    check: el('checkTabs').querySelector('.selected'),
+    share: el('shareTabs').querySelector('.selected'),
+    open: rows.map(row => row.open)
+  };
+  filterChecks(el('checkTabs').firstElementChild);
+  el('shareTabs').firstElementChild.click();
+  rows.forEach(row => { row.open = true; });
+});
+
+window.addEventListener('afterprint', () => {
+  if (!previousPrint) return;
+  filterChecks(previousPrint.check);
+  previousPrint.share.click();
+  document.querySelectorAll('.check').forEach((row, index) => {
+    row.open = previousPrint.open[index];
+  });
+  previousPrint = null;
+});
+
+el('print').onclick = () => window.print();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
