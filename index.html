@@ -417,6 +417,79 @@ async function showLiveReport(id) {
       link.textContent = t('معاينات المشاركة','Share previews');
       nav.append(link);
     }
+        const uxDevices = Array.isArray(report.ux)
+      ? report.ux.filter(item => item && ['mobile', 'desktop'].includes(item.device))
+      : [];
+
+    if (uxDevices.length) {
+      const uxTitle = t('التصميم وتجربة المستخدم', 'Design and user experience');
+      const uxPanel = document.createElement('section');
+      uxPanel.className = 'panel';
+      uxPanel.id = 'live-ux';
+      uxPanel.setAttribute('aria-labelledby', 'ux-title');
+
+      const items = value => Array.isArray(value) ? value.filter(Boolean) : [];
+      const field = (label, value) =>
+        typeof value === 'string' && value.trim()
+          ? `<p><strong>${label}</strong> <bdi>${esc(value)}</bdi></p>`
+          : '';
+
+      const priorities = new Map([
+        ['high', t('عالية', 'High')],
+        ['medium', t('متوسطة', 'Medium')],
+        ['low', t('منخفضة', 'Low')]
+      ]);
+
+      uxPanel.innerHTML = `
+        <h2 id="ux-title">${uxTitle}</h2>
+        <p class="muted">${t(
+          'تحليل بصري مبني على لقطات الصفحة.',
+          'Visual analysis based on page screenshots.'
+        )}</p>
+        ${uxDevices.map(({ device, findings, sections, coverage }) => `
+          <div style="margin-block:20px">
+            <h3>${device === 'mobile' ? t('الموبايل', 'Mobile') : t('الديسكتوب', 'Desktop')}</h3>
+            ${typeof coverage?.footer_visible === 'boolean' ? `<p class="muted">${
+              coverage.footer_visible
+                ? t('التذييل ظاهر في اللقطة', 'Footer visible in the screenshot')
+                : t('التذييل خارج اللقطة', 'Footer outside the screenshot')
+            }</p>` : ''}
+            ${items(coverage?.limitations).map(limit =>
+              field(t('حدود التحليل', 'Analysis limitations'), limit)
+            ).join('')}
+            <h4>${t('الملاحظات والتوصيات', 'Findings and recommendations')}</h4>
+            ${items(findings).filter(issue => typeof issue.title === 'string' && issue.title.trim())
+              .map(issue => `
+                <article style="border:1px solid #dce5eb;border-radius:10px;padding:12px;margin-block:8px;break-inside:avoid">
+                  <strong dir="auto">${esc(issue.title)}</strong>
+                  ${field(t('الأولوية', 'Priority'), priorities.get(issue.priority))}
+                  ${field(t('المكان', 'Location'), issue.location)}
+                  ${field(t('الدليل من اللقطة', 'Visible evidence'), issue.visible_evidence)}
+                  ${field(t('الأثر المحتمل', 'Potential impact'), issue.potential_impact)}
+                  ${field(t('التعديل المقترح', 'Recommendation'), issue.recommendation)}
+                </article>
+              `).join('') || `<p class="muted">${t('لا توجد ملاحظات مسجّلة.', 'No findings recorded.')}</p>`}
+            ${items(sections).length ? `<h4>${t('مراجعة أقسام الصفحة', 'Page section review')}</h4>` : ''}
+            ${items(sections).filter(area => typeof area.name === 'string' && area.name.trim())
+              .map(area => `
+                <article style="border:1px solid #dce5eb;border-radius:10px;padding:12px;margin-block:8px;break-inside:avoid">
+                  <strong dir="auto">${esc(area.name)}</strong>
+                  ${field(t('المكان', 'Location'), area.location)}
+                  ${field(t('الملاحظة', 'Observation'), area.observation)}
+                  ${field(t('الدليل من اللقطة', 'Visible evidence'), area.visible_evidence)}
+                </article>
+              `).join('')}
+          </div>
+        `).join('')}
+      `;
+
+      main.querySelector('#live-filters').before(uxPanel);
+      const uxLink = document.createElement('a');
+      uxLink.href = '#live-ux';
+      uxLink.textContent = uxTitle;
+      nav.append(uxLink);
+    }
+
     nav.hidden = false;
     header.hidden = false;
     hostTag.hidden = false;
