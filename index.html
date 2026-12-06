@@ -1108,9 +1108,28 @@ async function showLiveReport(id) {
 
             <h4>${t('الملاحظات والتوصيات', 'Findings and recommendations')}</h4>
             <div class="ux-list">${issues.map(issue => {
+                            const evidence = Array.isArray(result.evidence_images)
+                ? result.evidence_images.find(
+                    entry => entry?.segment === issue.evidence_segment
+                  )
+                : null;
+
+              const image = evidence?.image;
+              const screenshot = typeof image === 'string'
+                && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(image)
+                ? `<div style="grid-column:1 / -1">
+                    <dt>${t('لقطة من موضع الملاحظة', 'Screenshot of the issue')}</dt>
+                    <dd style="margin:6px 0 0">
+                      <img src="${image}"
+                        alt="${esc(issue.title)}"
+                        style="display:block;width:auto;max-width:100%;max-height:85mm;border-radius:8px">
+                    </dd>
+                  </div>`
+                : '';
               const priority = priorities.find(([key]) => key === issue.priority);
               return card(
                 issue.title,
+                screenshot +
                 field(t('المكان', 'Location'), issue.location) +
                 field(t('الدليل من اللقطة', 'Visible evidence'), issue.visible_evidence) +
                 field(t('الأثر المحتمل', 'Potential impact'), issue.potential_impact) +
