@@ -1022,6 +1022,16 @@ async function showLiveReport(id) {
       link.textContent = t('معاينات المشاركة', 'Share previews');
       nav.append(link);
     }
+        if (Array.isArray(report.ux) && report.ux.length === 0) {
+      const uxNotice = document.createElement('section');
+      uxNotice.className = 'panel';
+      uxNotice.setAttribute('role', 'status');
+      uxNotice.textContent = t(
+        'تعذّر تحليل التصميم وتجربة المستخدم لهالصفحة. نتائج السيو متاحة في هذا التقرير.',
+        'Design and user experience analysis could not be completed. SEO results are available in this report.'
+      );
+      main.querySelector('#live-filters').before(uxNotice);
+    }
         const uxDevices = ['mobile', 'desktop'].flatMap(device => {
       const result = Array.isArray(report.ux) && report.ux.find(item => item?.device === device);
       return result ? [result] : [];
